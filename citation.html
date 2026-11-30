@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Citation and license &middot; HeFESTo</title>
+<meta name="description" content="What to cite, and what the license permits">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="logo/hefestologo-digital.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">&#9776;</button>
+  <a class="brand" href="index.html"><img src="logo/hefestologo-digital.png" alt=""><b>HeFESTo</b><span>documentation</span></a>
+  <div class="spacer"></div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search&nbsp;&nbsp;/" autocomplete="off"
+      aria-label="Search documentation" aria-expanded="false" aria-controls="results">
+    <div id="results" role="listbox" aria-label="Search results"></div>
+  </div>
+  <a class="ghlink" href="tables.html">Lookup tables</a>
+  <a class="ghlink" href="https://github.com/stixrude/HeFESToRepository">GitHub &#8599;</a>
+</header>
+<div class="layout">
+  <nav class="side"><div class="grp">HeFESTo</div><a href="index.html">HeFESTo</a><a href="install.html">Install</a><a href="run.html">Run</a><a href="theory.html">Theory</a><div class="grp">Tables</div><a href="tables.html">Lookup tables</a><a href="figures.html">Figures</a><a href="parameter-sets.html">Parameter sets</a><div class="grp">About</div><a href="history.html">History</a><a href="citation.html" class="active">Citation and license</a></nav>
+  <main>
+    <h1>Citation and license</h1>
+    <p class="lede">What to cite, and what the license permits</p>
+    <p>If you use HeFESTo results in a publication, cite all four formalism papers and the paper
+of the <a href="parameter-sets.html">parameter set</a> you used. The four are cumulative, not
+alternatives: any calculation with a current parameter set uses all of them.</p>
+<ol>
+<li>Stixrude, L. and C. Lithgow-Bertelloni (2005), Thermodynamics of mantle minerals – I.
+   Physical properties, <em>Geophysical Journal International</em>, <strong>162</strong>, 610–632,
+   doi:<a href="https://doi.org/10.1111/j.1365-246X.2005.02642.x">10.1111/j.1365-246X.2005.02642.x</a></li>
+<li>Stixrude, L. and C. Lithgow-Bertelloni (2011), Thermodynamics of mantle minerals – II.
+   Phase equilibria, <em>Geophysical Journal International</em>, <strong>184</strong>, 1180–1213,
+   doi:<a href="https://doi.org/10.1111/j.1365-246X.2010.04890.x">10.1111/j.1365-246X.2010.04890.x</a></li>
+<li>Stixrude, L. and C. Lithgow-Bertelloni (2022), Thermal expansivity, heat capacity and
+   bulk modulus of the mantle, <em>Geophysical Journal International</em>, <strong>228</strong>, 1119–1149,
+   doi:<a href="https://doi.org/10.1093/gji/ggab394">10.1093/gji/ggab394</a></li>
+<li>Stixrude, L. and C. Lithgow-Bertelloni (2024), Thermodynamics of mantle minerals – III.
+   The role of iron, <em>Geophysical Journal International</em>, <strong>237</strong>, 1699–1733,
+   doi:<a href="https://doi.org/10.1093/gji/ggae126">10.1093/gji/ggae126</a></li>
+</ol>
+<p>Using a <a href="tables.html">lookup table</a> also cites the lookup-table paper and the table's DOI.</p>
+<h3 id="bibtex">BibTeX</h3>
+<p><div class="codeblock"><pre><code class="language-bibtex">@article{SLB2005,
+  author  = {Stixrude, Lars and Lithgow-Bertelloni, Carolina},
+  title   = {Thermodynamics of mantle minerals -- I. Physical properties},
+  journal = {Geophysical Journal International},
+  volume  = {162}, pages = {610--632}, year = {2005},
+  doi     = {10.1111/j.1365-246X.2005.02642.x}
+}
+@article{SLB2011,
+  author  = {Stixrude, Lars and Lithgow-Bertelloni, Carolina},
+  title   = {Thermodynamics of mantle minerals -- II. Phase equilibria},
+  journal = {Geophysical Journal International},
+  volume  = {184}, pages = {1180--1213}, year = {2011},
+  doi     = {10.1111/j.1365-246X.2010.04890.x}
+}
+@article{SLB2022,
+  author  = {Stixrude, Lars and Lithgow-Bertelloni, Carolina},
+  title   = {Thermal expansivity, heat capacity and bulk modulus of the mantle},
+  journal = {Geophysical Journal International},
+  volume  = {228}, pages = {1119--1149}, year = {2022},
+  doi     = {10.1093/gji/ggab394}
+}
+@article{SLB2024,
+  author  = {Stixrude, Lars and Lithgow-Bertelloni, Carolina},
+  title   = {Thermodynamics of mantle minerals -- III. The role of iron},
+  journal = {Geophysical Journal International},
+  volume  = {237}, pages = {1699--1733}, year = {2024},
+  doi     = {10.1093/gji/ggae126}
+}
+</code></pre></div></p>
+<h2 id="license">License</h2>
+<p>This version of the software is for testing purposes: the authors grant the right to
+download, compile and run it, and do not grant the right to redistribute modified versions
+in compiled or source form. The same holds for the parameter sets. For other permissions,
+data files, questions or suggestions, write to the authors.</p>
+<ul>
+<li>Lars Stixrude, <a href="mailto:lstixrude@epss.ucla.edu">lstixrude@epss.ucla.edu</a></li>
+<li>Carolina Lithgow-Bertelloni, <a href="mailto:clb@epss.ucla.edu">clb@epss.ucla.edu</a></li>
+</ul>
+<p>Department of Earth, Planetary and Space Sciences, University of California, Los Angeles.</p>
+    <div class="pager"><a href="history.html"><span class="lbl">Previous</span>History</a></div>
+  </main>
+  <aside class="toc"><div class="t">On this page</div><a href="#bibtex" class="lvl3">BibTeX</a><a href="#license" class="lvl2">License</a></aside>
+</div>
+<footer class="foot">
+  <div class="cols">
+    <div>
+      <h4>Code and data</h4>
+      <ul>
+        <li><a href="https://github.com/stixrude/HeFESToRepository">Source repository</a></li>
+        <li><a href="https://github.com/stixrude/HeFESTo_Parameters_010123">Parameter set 010123</a></li>
+        <li><a href="https://github.com/stixrude">All parameter sets</a></li>
+        <li><a href="tables.html">Lookup tables</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Authors</h4>
+      <ul>
+        <li><a href="https://sites.epss.ucla.edu/stixrude/">Stixrude Group, UCLA</a></li>
+        <li><a href="https://sites.epss.ucla.edu/lithgow-bertelloni/">Lithgow-Bertelloni Group, UCLA</a></li>
+        <li><a href="https://epss.ucla.edu/">EPSS, UCLA</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="run.html">Run</a></li>
+        <li><a href="citation.html">Citation and license</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:lstixrude@epss.ucla.edu">lstixrude@epss.ucla.edu</a></li>
+        <li><a href="mailto:clb@epss.ucla.edu">clb@epss.ucla.edu</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="credit">
+    <strong>HeFESTo</strong> &mdash; Helmholtz Free Energy Self-consistent Thermodynamics.
+    Developed by Lars Stixrude and Carolina Lithgow-Bertelloni (2005&ndash;), Department of
+    Earth, Planetary and Space Sciences, University of California, Los Angeles.<br>
+    Please cite Stixrude &amp; Lithgow-Bertelloni 2005, 2011, 2022 and 2024, plus the paper
+    specifying the parameter set used. See <a href="citation.html">Citation and license</a>.
+  </div>
+</footer>
+<script src="search-index.js"></script>
+<script src="search.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[
+    {left:'$$',right:'$$',display:true},
+    {left:'$',right:'$',display:false}],throwOnError:false})"></script>
+</body>
+</html>
