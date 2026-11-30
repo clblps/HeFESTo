@@ -72,6 +72,12 @@ nav.side a:hover{background:var(--hover);text-decoration:none}
 nav.side a.active{background:var(--active);color:var(--brand-dark);font-weight:600}
 
 main{padding:44px 52px 100px;min-width:0}
+.tabbar{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 10px;border-bottom:2px solid var(--line)}
+.tabbar button{font:inherit;font-weight:600;padding:9px 18px;border:1px solid var(--line);
+  border-bottom:none;border-radius:8px 8px 0 0;background:var(--figure-bg);color:var(--muted);cursor:pointer}
+.tabbar button.on{background:var(--brand-dark);color:#fff;border-color:var(--brand-dark)}
+main .building{background:#ffe08a;color:#3a2a00;border:1px solid #b8860b;border-radius:8px;
+  padding:10px 14px;margin:0 0 24px;font-weight:600}
 main h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px}
 main .lede{color:var(--muted);font-size:18px;margin:0 0 34px}
 main h2{font-size:24px;letter-spacing:-.01em;margin:44px 0 12px;padding-top:8px}
