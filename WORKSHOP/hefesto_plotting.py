@@ -1,219 +1,135 @@
-#Python script to plot, written by ChatGPT 5.0 with detailed instructions from CLB based on existing fortran codes for making phase proportion diagrams.
-#To run, from the folder that holds <composition>/T<temperature>: python3 hefesto_plotting.py <composition> <temperature> - example: python3 hefesto_plotting.py dmm 1600
+#!/usr/bin/env python3
+"""
+hefesto_plotting.py: plot one HeFESTo run.
+
+  python3 hefesto_plotting.py dmm 1600      the run in dmm/T1600, below the current folder
+  python3 hefesto_plotting.py some/folder   the run in any folder
+
+The folder must hold the HeFESTo output files fort.56 (physical properties) and fort.66
+(phase proportions). Two figures are saved in the current folder:
+
+  <name>_phase_stack.png   phase proportions against depth, with the S-wave velocity
+  <name>_rho_Vs_Vp.png     P-wave velocity, S-wave velocity and density against depth
+
+<name> is dmm_1600 in the first form and the last two folder names in the second.
+Needs numpy and matplotlib.
+"""
 import os
 import sys
 import numpy as np
-import pandas as pd
+import matplotlib
+matplotlib.use("Agg")                      # write files; no window needed
 import matplotlib.pyplot as plt
 
-# -----------------------------
-# Parsing (keep minimal & robust)
-# -----------------------------
-def parse_fort66(filename: str):
-    df = pd.read_csv(filename, sep=r'\s+', comment='#', engine='python')
-    # Standardize depth column
-    if 'depth' in df.columns and 'Depth' not in df.columns:
-        df.rename(columns={'depth': 'Depth'}, inplace=True)
-    return df
+# Stacking order from the bottom of the figure, and one colour per mineral family.
+ORDER = ["qtz", "coes", "st", "apbo", "ol", "wa", "ri", "mw", "pv", "ppv", "il", "gt", "cf",
+         "cpv", "opx", "c2c", "cpx", "plg", "sp", "ky", "neph", "nal", "fea", "feg", "fee",
+         "wo", "pwo"]
+COLOR = {"qtz": "dimgray", "coes": "dimgray", "st": "dimgray", "apbo": "dimgray",
+         "plg": "silver", "wo": "silver", "pwo": "silver", "neph": "silver",
+         "ky": "mediumpurple", "nal": "mediumpurple",
+         "opx": "steelblue", "c2c": "steelblue", "cpx": "steelblue",
+         "ol": "forestgreen", "wa": "forestgreen", "ri": "forestgreen", "il": "darkgreen",
+         "sp": "saddlebrown", "gt": "firebrick", "mw": "magenta",
+         "pv": "khaki", "ppv": "goldenrod", "cf": "wheat", "cpv": "tan",
+         "fea": "sienna", "feg": "sienna", "fee": "sienna"}
+DARK = {"dimgray", "mediumpurple", "steelblue", "forestgreen", "darkgreen", "saddlebrown",
+        "firebrick", "sienna"}
 
-def parse_fort56(filename: str):
-    # fort.56 has 2 header lines; columns are on line 2
-    with open(filename, 'r') as f:
-        lines = f.readlines()
-    colnames = lines[1].strip().split()
-    df = pd.read_csv(filename, sep=r'\s+', skiprows=2, names=colnames, engine='python')
-    # Standardize depth column
-    if 'depth_PREM(km)' in df.columns and 'Depth' not in df.columns:
-        df.rename(columns={'depth_PREM(km)': 'Depth'}, inplace=True)
-    return df
+plt.rcParams.update({"font.size": 13, "axes.labelsize": 14, "axes.linewidth": 1.2,
+                     "lines.linewidth": 2.5, "xtick.direction": "in", "ytick.direction": "in",
+                     "xtick.top": True, "ytick.right": True, "xtick.major.size": 6,
+                     "ytick.major.size": 6, "savefig.dpi": 300})
 
-# -------------------------------------------------------------------------
-# Phase order via main.f pointer map. main.f, a fortran code written by LPS
-# --------------------------------------------------------------------------
-# Master index -> phase name (from the user's comment block)
-INDEX_TO_PHASE = {
-    1:'plg', 2:'sp', 3:'opx', 4:'c2c', 5:'cpx', 6:'wo', 7:'pwo', 8:'gt', 9:'cpv',
-    10:'ol', 11:'wa', 12:'ri', 13:'il', 14:'pv', 15:'ppv', 16:'cf', 17:'nal', 18:'mw',
-    19:'qtz', 20:'coes', 21:'st', 22:'apbo', 23:'ky', 24:'neph', 25:'fea', 26:'feg', 27:'fee'
-}
 
-# ip arrays from main.f (bottom-to-top stacking order)
-# DMM = pyrolite. for HTZ use the same order as DMM
-IP_PYROLITE = [19,20,21,22,10,11,12,18,14,15,13,8,16,9,3,4,5,1,2,23,24,17,25,26,27,6,7]
-IP_BASALT   = [19,20,18,21,22,10,11,12,14,15,13,8,16,9,3,4,5,1,2,23,24,17,25,26,27,6,7]
+def is_number(text):
+    try:
+        float(text)
+        return True
+    except ValueError:
+        return False
 
-def get_phase_order_for_comp(comp: str):
-    comp = comp.lower()
-    if comp in ('pyrolite', 'dmm', 'htz'):  # user: htz same as dmm (pyrolite)
-        return [INDEX_TO_PHASE[i] for i in IP_PYROLITE]
-    if comp == 'bas':
-        return [INDEX_TO_PHASE[i] for i in IP_BASALT]
-    # default to pyrolite ordering if unknown
-    return [INDEX_TO_PHASE[i] for i in IP_PYROLITE]
 
-# -------------------------------------------------------
-# Phase color rules (named colors, grouped by mineral family)
-# -------------------------------------------------------
-def phase_colors():
-    col = {}
+def read_fort56(path):
+    """Depth (km), density (g/cm^3), VS and VP (km/s): columns 2, 4, 6 and 7."""
+    rows = [line.split() for line in open(path)]
+    rows = [r for r in rows if len(r) >= 7 and all(is_number(x) for x in r[:7])]
+    data = np.array([[float(x) for x in r[:7]] for r in rows])
+    return {"depth": data[:, 1], "rho": data[:, 3], "VS": data[:, 5], "VP": data[:, 6]}
 
-    # Silica polymorphs
-    for p in ['qtz', 'coes', 'st', 'apbo', 'cacl']:
-        col[p] = 'dimgray'
 
-    # Plagioclase / feldspars (light)
-    for p in ['plg', 'pwo', 'wo', 'neph']:
-        col[p] = 'lightgray'
+def read_fort66(path):
+    """Depth (km) and the proportion of each phase; the first line names the columns."""
+    lines = [line.split() for line in open(path) if line.strip()]
+    names = lines[0]
+    data = np.array([[float(x) for x in r[:len(names)]] for r in lines[1:]])
+    depth = data[:, 1]
+    phases = {n: data[:, i] for i, n in enumerate(names) if i > 2}
+    return depth, phases
 
-    # Aluminum silicates & Al-bearing (distinct from general silica)
-    for p in ['ky', 'nal']:
-        col[p] = 'mediumpurple'
 
-    # Pyroxenes
-    for p in ['opx', 'cpx', 'c2c']:
-        col[p] = 'steelblue'
-
-    # Spinel
-    col['sp'] = 'brown'
-
-    # Garnet
-    col['gt'] = 'red'
-
-    # Olivine + high-P polymorphs
-    for p in ['ol', 'wa', 'ri', 'il']:
-        col[p] = 'forestgreen'
-
-    # Perovskite family (varying yellow/beige)
-    col['pv']  = 'khaki'
-    col['ppv'] = 'goldenrod'
-    col['cf']  = 'wheat'
-    col['cpv'] = 'tan'
-
-    # Iron phases (native iron/allotropes)
-    for p in ['fea', 'feg', 'fee']:
-        col[p] = 'sienna'
-
-    # Ferropericlase / magnesiowüstite (if present)
-    col['mw'] = 'magenta'
-
-    # Fallback for anything unexpected
-    return col
-
-# -----------------------------------
-# Phase stack with Vs overlay (Depth)
-# -----------------------------------
-def plot_phase_stack_with_vs(df66, df56, comp, T):
-    depth = df66['Depth'].values
-    # Grab phases present in df66 (exclude P, Depth, T)
-    ignore = set(['Pi','P','Ti','T','Depth'])
-    phase_cols = [c for c in df66.columns if c not in ignore]
-    # Order per composition, but keep only columns that exist
-    desired = get_phase_order_for_comp(comp)
-    order = [p for p in desired if p in phase_cols] + [p for p in phase_cols if p not in desired]
-    colors = phase_colors()
-
-    # Build stacked plot
-    fig, ax = plt.subplots(figsize=(10, 6))
-    bottoms = np.zeros_like(depth, dtype=float)
-    for name in order:
-        vals = df66[name].values
-        top = bottoms + vals
-        ax.fill_between(depth, bottoms, top,
-                        facecolor=colors.get(name, '#aaaaaa'),
-                        edgecolor='k', linewidth=1.6)
-        # Label at max thickness if significant
-        if np.nanmax(vals) > 0.03:
-            i_max = int(np.nanargmax(vals))
-            band = vals > (0.35 * vals[i_max])   # "significant" around max (tweak factor if needed)
-            if band.any():
-                # X center: depth weighted by phase thickness
-                x_c = np.average(depth[band], weights=vals[band])
-                # Y center: midpoint of the stacked band, also weighted by phase thickness
-                y_mid_band = 0.5 * (bottoms[band] + top[band])
-                y_c = np.average(y_mid_band, weights=vals[band])
-
-                # Clean label (no bbox), centered in the phase
-                ax.text(x_c, y_c, name,
-                        ha='center', va='center', fontsize=8, clip_on=True)
-        bottoms = top
-
-    # Overlay Vs on right Y-axis; X is Depth
-    vs_depth = df56['Depth'].values
-    vs_values = df56['VS(km/s)'].values
-    ax2 = ax.twinx()
-    ax2.plot(vs_depth, vs_values, color='blue', linewidth=2, label='Vs (km/s)')
-    ax2.set_ylabel('Vs (km/s)', color='red')
-    ax2.tick_params(axis='y', labelcolor='black')
-
+def plot_phases(depth, phases, prop, title, out):
+    fig, ax = plt.subplots(figsize=(11, 5.5))
+    order = [p for p in ORDER if p in phases] + [p for p in phases if p not in ORDER]
+    bottom = np.zeros_like(depth)
+    for p in order:
+        x = phases[p]
+        top = bottom + x
+        colour = COLOR.get(p, "lightgray")
+        ax.fill_between(depth, bottom, top, color=colour, ec="black", lw=0.5)
+        if x.max() > 0.04:                 # name the phase where its band is thick
+            centre = np.clip(np.sum(x**2 * depth) / np.sum(x**2),
+                             0.04 * depth.max(), 0.96 * depth.max())
+            if np.interp(centre, depth, x) > 0.04:      # only if the name fits in the band
+                ax.text(centre, np.interp(centre, depth, 0.5 * (bottom + top)), p,
+                        ha="center", va="center", fontsize=11, fontweight="bold",
+                        color="white" if colour in DARK else "black")
+        bottom = top
     ax.set_xlim(depth.min(), depth.max())
-    ax.set_ylim(0, 1.0)
-    ax.set_xlabel('Depth (km)')
-    ax.set_ylabel('Phase fraction (atomic)')
-    ax.set_title(f'Phase proportions — {comp.upper()}, T={T} K')
+    ax.set_ylim(0, 1)
+    ax.set_xlabel("Depth (km)")
+    ax.set_ylabel("Phase proportion (atomic)")
+    ax.set_title(title, loc="left", fontsize=14)
+    ax.tick_params(right=False)
+    ax2 = ax.twinx()                       # S-wave velocity on the right-hand axis
+    ax2.plot(prop["depth"], prop["VS"], color="black")
+    ax2.set_ylabel("$V_S$ (km/s)")
     fig.tight_layout()
-    return fig, ax
+    fig.savefig(out)
+    print("saved", out)
 
-# -----------------------------------
-# Properties plot: rho, Vs, Vp (4,6,7)
-# -----------------------------------
-def plot_properties(df56, comp, T):
-    depth = df56['Depth'].values
-    rho = df56['rho(g/cm^3)'].values  # col 4
-    vs  = df56['VS(km/s)'].values     # col 6
-    vp  = df56['VP(km/s)'].values     # col 7
 
-    fig, ax1 = plt.subplots(figsize=(10, 6))
-    # Left y-axis: velocities
-    ax1.plot(depth, vp, label='Vp (km/s)', linewidth=2)
-    ax1.plot(depth, vs, label='Vs (km/s)', linewidth=2)
-    ax1.set_xlabel('Depth (km)')
-    ax1.set_ylabel('Velocity (km/s)')
-    ax1.set_xlim(depth.min(), depth.max())
-
-    # Right y-axis: rho
-    ax2 = ax1.twinx()
-    ax2.plot(depth, rho, label='ρ (g/cm³)', color='black', linewidth=2)
-    ax2.set_ylabel('ρ (g/cm³)')
-
-    # Combined legend
-    l1, lab1 = ax1.get_legend_handles_labels()
-    l2, lab2 = ax2.get_legend_handles_labels()
-    ax1.legend(l1 + l2, lab1 + lab2, loc='best', fontsize='small')
-
-    ax1.set_title(f'Properties — {comp.upper()}, T={T} K')
+def plot_properties(prop, title, out):
+    fig, axes = plt.subplots(3, 1, figsize=(11, 10), sharex=True)
+    for ax, key, label, colour in zip(axes, ("VP", "VS", "rho"),
+                                      ("$V_P$ (km/s)", "$V_S$ (km/s)", "Density (g/cm$^3$)"),
+                                      ("royalblue", "firebrick", "black")):
+        ax.plot(prop["depth"], prop[key], color=colour)
+        ax.set_ylabel(label)
+    axes[0].set_title(title, loc="left", fontsize=14)
+    axes[-1].set_xlabel("Depth (km)")
+    axes[-1].set_xlim(prop["depth"].min(), prop["depth"].max())
     fig.tight_layout()
-    return fig, ax1, ax2
+    fig.savefig(out)
+    print("saved", out)
 
-# --------------
-# CLI entrypoint
-# --------------
-if __name__ == '__main__':
-    if len(sys.argv) != 3:
-        print('Usage: python hefesto_plotting.py <comp> <T>')
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    if len(args) == 2:                     # composition and temperature
+        folder = os.path.join(args[0], "T" + args[1])
+        name, title = f"{args[0]}_{args[1]}", f"{args[0]}, {args[1]} K"
+    elif len(args) == 1:                   # a folder
+        folder = args[0]
+        parts = os.path.abspath(folder).split(os.sep)[-2:]
+        name, title = "_".join(parts), "/".join(parts)
+    else:
+        print(__doc__)
         sys.exit(1)
-
-    comp = sys.argv[1]
-    T = sys.argv[2]
-
-    base = f'{comp}/T{T}'
-    f66 = os.path.join(base, 'fort.66')
-    f56 = os.path.join(base, 'fort.56')
-
-    # Parse files
-    df66 = parse_fort66(f66)
-    df56 = parse_fort56(f56)
-
-    # Plot and save Phase + Vs
-    fig1, ax1 = plot_phase_stack_with_vs(df66, df56, comp, T)
-    out1 = f'{comp}_{T}_phase_stack.png'
-    fig1.savefig(out1, dpi=300, bbox_inches='tight')
-    print(f'Saved: {out1}')
-
-    # Plot and save properties
-    fig2, ax2, ax3 = plot_properties(df56, comp, T)
-    out2 = f'{comp}_{T}_rho_Vs_Vp.png'
-    fig2.savefig(out2, dpi=300, bbox_inches='tight')
-    print(f'Saved: {out2}')
-
-    # Show both
-    plt.show()
+    for f in ("fort.56", "fort.66"):
+        if not os.path.exists(os.path.join(folder, f)):
+            sys.exit(f"{os.path.join(folder, f)} not found: run HeFESTo in that folder first")
+    prop = read_fort56(os.path.join(folder, "fort.56"))
+    depth, phases = read_fort66(os.path.join(folder, "fort.66"))
+    plot_phases(depth, phases, prop, title, name + "_phase_stack.png")
+    plot_properties(prop, title, name + "_rho_Vs_Vp.png")

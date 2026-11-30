@@ -109,19 +109,19 @@ python3 hefesto_plotting.py dmm 1650
 
 This writes `dmm_1650_phase_stack.png` and `dmm_1650_rho_Vs_Vp.png` in `~/HeFESTo/RUNS`. Folder names must match what you type, capitals included: Linux treats `dmm` and `DMM` as different folders. The composition also sets the stacking order of the phases: `bas` gives the basalt order, anything else the pyrolite order.
 
-The script needs numpy, pandas and matplotlib.
+The script needs numpy and matplotlib.
 
 Ubuntu and WSL:
 
 ```
-sudo apt install -y python3-numpy python3-pandas python3-matplotlib
+sudo apt install -y python3-numpy python3-matplotlib
 ```
 
 Mac (then run the script with `~/plotenv/bin/python` in place of `python3`):
 
 ```
 python3 -m venv ~/plotenv
-~/plotenv/bin/pip install numpy pandas matplotlib
+~/plotenv/bin/pip install numpy matplotlib
 ```
 
 A conda environment with the three packages works as well.

@@ -1,6 +1,28 @@
 HeFESTo by L. Stixrude and C. Lithgow-Bertelloni, 2005-
 
-Citations.  If you use HeFESTo results in a publication, please cite the following papers:
+## What is in this repository
+
+| Folder | Contents |
+| --- | --- |
+| `SRC` | The Fortran source code and its makefile. Typing `make` there builds the executable `main`. |
+| `PAR` | The parameter sets, one folder each: `inv010123` (Stixrude & Lithgow-Bertelloni, 2024), `inv010121` (Stixrude & Lithgow-Bertelloni, 2022), `inv310516` (Bao et al., 2022), `inv270914` (Wei et al., 2020) and `inv251010` (Stixrude & Lithgow-Bertelloni, 2011). |
+| `BENCHMARK` | A short test calculation, with its input file `control` and the output it should give, for checking a new installation. |
+| `WORKSHOP` | Step-by-step installation guides for Mac, Windows and Linux; notes on the input file and the output files (`Notes.md`); ready-made input files for depleted mantle, basalt and harzburgite; `setup_runs.sh`, which lays out a folder of runs; `hefesto_plotting.py`, which plots the phase proportions and the physical properties of a run; and `bulk.py`, which converts a composition in weight percent oxides into the molar amounts the input file takes. Start with `WORKSHOP/README.md`. |
+| `WEBSITE` | The pages of the HeFESTo website: installing and running the code, the theory, the lookup tables, example figures, the parameter sets, the history of the code, and how to cite it. |
+
+To get the code, the parameter sets and everything else in one folder named `HeFESTo`:
+
+```
+git clone https://github.com/stixrude/HeFESToRepository.git HeFESTo
+cd HeFESTo/SRC
+make
+```
+
+Calculations are then run in `HeFESTo/RUNS`, which `WORKSHOP/setup_runs.sh` makes. The installation guides in `WORKSHOP` give every step.
+
+## Citations
+
+If you use HeFESTo results in a publication, please cite the following papers:
 
 (1) Stixrude, L. and C. Lithgow-Bertelloni, Thermodynamics of mantle minerals: 1. Physical properties, Geophysical Journal International, 162, 610-632, 2005.
 (2) Stixrude, L. and C. Lithgow-Bertelloni, Thermodynamics of mantle minerals II, Phase equilibria, Geophysical Journal International, 184, 1180-1213, 2011.

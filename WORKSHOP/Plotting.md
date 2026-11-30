@@ -9,14 +9,14 @@ The script `hefesto_plotting.py` draws two figures from a HeFESTo run, both agai
 Windows and Linux:
 
 ```
-sudo apt install -y python3-numpy python3-pandas python3-matplotlib
+sudo apt install -y python3-numpy python3-matplotlib
 ```
 
 Mac:
 
 ```
 python3 -m venv ~/plotenv
-~/plotenv/bin/pip install numpy pandas matplotlib
+~/plotenv/bin/pip install numpy matplotlib
 ```
 
 2. Plot the test calculation (depleted mantle, 1600 K), giving the composition and the temperature.
@@ -37,7 +37,7 @@ Mac:
 ~/plotenv/bin/python hefesto_plotting.py dmm 1600
 ```
 
-The figures are saved in the runs folder as `dmm_1600_phase_stack.png` and `dmm_1600_rho_Vs_Vp.png`. Close the plot windows to finish; if no windows appear, the files are still saved. To see them, type `explorer.exe .` (Windows) or `open .` (Mac).
+The figures are saved in the runs folder as `dmm_1600_phase_stack.png` and `dmm_1600_rho_Vs_Vp.png`. No plot window opens. To see them, type `explorer.exe .` (Windows) or `open .` (Mac).
 
 3. For a new calculation, copy a folder under a new name and change its input file, `control`, as Notes.md describes. For 1800 K:
 
