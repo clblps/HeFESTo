@@ -116,3 +116,44 @@
     document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+// Tabs: each <div class="tab-start" data-title="..."> opens a panel that runs to the next
+// marker; one panel is shown at a time. A link to a heading inside a hidden panel opens it.
+(function(){
+  var starts = document.querySelectorAll('main .tab-start');
+  if (!starts.length) return;
+  var bar = document.createElement('div'); bar.className = 'tabbar';
+  starts[0].parentNode.insertBefore(bar, starts[0]);
+  var panels = [];
+  function show(i){
+    panels.forEach(function(p, k){ p.hidden = (k !== i); bar.children[k].classList.toggle('on', k === i); });
+  }
+  Array.prototype.forEach.call(starts, function(s){
+    var p = document.createElement('div'); p.className = 'tabpanel';
+    var n = s.nextSibling;
+    while (n && !(n.nodeType === 1 && (n.classList.contains('tab-start') || n.classList.contains('tab-end')))) {
+      var next = n.nextSibling; p.appendChild(n); n = next;
+    }
+    s.parentNode.insertBefore(p, s);
+    var b = document.createElement('button'); b.type = 'button';
+    b.textContent = s.getAttribute('data-title');
+    var i = panels.length;
+    b.addEventListener('click', function(){ show(i); });
+    bar.appendChild(b); panels.push(p); s.parentNode.removeChild(s);
+  });
+  function fromHash(){
+    var id = decodeURIComponent(location.hash.slice(1)); if (!id) return false;
+    var el = document.getElementById(id); if (!el) return false;
+    for (var k = 0; k < panels.length; k++) {
+      if (panels[k].contains(el)) { show(k); el.scrollIntoView(); return true; }
+    }
+    return false;
+  }
+  var first = 0, plat = (navigator.platform || '') + ' ' + (navigator.userAgent || '');
+  for (var k = 0; k < bar.children.length; k++) {
+    var t = bar.children[k].textContent;
+    if ((/Win/.test(plat) && t === 'Windows') || (/Linux/.test(plat) && !/Android/.test(plat) && t === 'Linux')) first = k;
+  }
+  show(first); fromHash();
+  window.addEventListener('hashchange', fromHash);
+})();

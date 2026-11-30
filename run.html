@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Run &middot; HeFESTo</title>
-<meta name="description" content="The control file, the output files, compositions and plotting">
+<meta name="description" content="Setting up and running a calculation, the control file and the output files">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" href="logo/hefestologo-digital.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
@@ -23,13 +23,83 @@
   <a class="ghlink" href="https://github.com/stixrude/HeFESToRepository">GitHub &#8599;</a>
 </header>
 <div class="layout">
-  <nav class="side"><div class="grp">HeFESTo</div><a href="index.html">HeFESTo</a><a href="install.html">Install</a><a href="run.html" class="active">Run</a><a href="theory.html">Theory</a><div class="grp">Tables</div><a href="tables.html">Lookup tables</a><a href="figures.html">Figures</a><a href="parameter-sets.html">Parameter sets</a><div class="grp">About</div><a href="history.html">History</a><a href="citation.html">Citation and license</a></nav>
+  <nav class="side"><div class="grp">HeFESTo</div><a href="index.html">HeFESTo</a><a href="install.html">Install</a><a href="run.html" class="active">Run</a><a href="compositions.html">Your own compositions</a><a href="plotting.html">Plotting</a><a href="theory.html">Theory</a><div class="grp">Lookup tables</div><a href="tables.html">Lookup tables</a><a href="figures.html">Figures</a><div class="grp">Parameter sets</div><a href="parameter-sets.html">Parameter sets</a><div class="grp">About</div><a href="history.html">History</a><a href="citation.html">Citation and license</a></nav>
   <main>
+    <p class="building">This website is being built. Please do not use it for the time being.</p>
     <h1>Run</h1>
-    <p class="lede">The control file, the output files, compositions and plotting</p>
+    <p class="lede">Setting up and running a calculation, the control file and the output files</p>
     <p>HeFESTo reads one file, <code>control</code>, from the folder it is started from, and writes its
 output there as <code>fort.*</code> files, overwriting those of the previous run. One folder per
 calculation.</p>
+<h2 id="set-up-the-runs-folder">Set up the runs folder</h2>
+<p><div class="codeblock"><pre><code class="language-bash">bash ~/HeFESTo/WORKSHOP/setup_runs.sh
+sed -i.bak "13s|.*|$HOME/HeFESTo/PAR/inv010123|" ~/HeFESTo/RUNS/*/T*/control
+</code></pre></div></p>
+<p>The first line makes a folder called <code>RUNS</code> inside <code>HeFESTo</code>. It holds the plotting script
+and one folder for each calculation, named for its composition and temperature
+(<code>dmm/T1600</code> is depleted mantle at 1600 K), with an input file called <code>control</code> in each.
+The <code>sed</code> line writes the location of the parameter files into every input file.</p>
+<p>Line 13 of <code>control</code> (in general line 4 + c + 1, with c the number of components on
+line 2) gives the parameter folder as a full path, such as <code>/Users/&lt;username&gt;/HeFESTo/PAR/inv010123</code> or
+<code>/home/&lt;username&gt;/HeFESTo/PAR/inv010123</code>. HeFESTo does not expand <code>~</code> or <code>$HOME</code>, and it adds <code>/PHASE/</code>
+and a file name to the path inside an 80-character field, so keep the path short. A
+path that is too long ends in <code>Fortran runtime error: End of file</code>.</p>
+<p>To put the runs elsewhere, give the folder to the script
+(<code>bash …/setup_runs.sh ~/Research/hefesto_runs</code>) and to the <code>sed</code> line. If the parameters
+live elsewhere, put their path in the <code>sed</code> line. The script never overwrites a file, so it
+is safe to run again.</p>
+<h2 id="run-the-test-calculation">Run the test calculation</h2>
+<p><div class="codeblock"><pre><code class="language-bash">cd ~/HeFESTo/RUNS/dmm/T1600
+~/HeFESTo/SRC/main &gt; screen.txt
+tail -n 3 fort.56
+</code></pre></div></p>
+<p>The last word on each of the three lines printed should be <code>pv</code>, <code>ppv</code>, <code>ppv</code>. This is the
+benchmark in <code>BENCHMARK/</code>: depleted MORB mantle at the entropy of a 1600 K adiabat, 0 to
+140 GPa in 10 GPa steps. Your <code>fort.56</code> should match <code>BENCHMARK/fort.56</code> in the phases and
+to better than one part in 10⁵ in density, velocities and temperature. <code>screen.txt</code> keeps
+what HeFESTo prints; <code>fort.56</code> holds the physical properties and <code>fort.66</code> the phase
+proportions. To see the files, type <code>open .</code> on a Mac or <code>explorer.exe .</code> under Windows.
+<a href="plotting.html">Plotting</a> draws the result.</p>
+<div class="accordions">
+<div class="accordion">
+<div class="accordion-title">Fortran runtime error: End of file</div>
+<p>The <code>sed</code> line above was not typed, or the <code>HeFESTo</code> folder was moved deeper into
+other folders. HeFESTo cannot read long folder paths, so keep <code>HeFESTo</code> in your home
+folder. Repeat the <code>sed</code> line, then run again.</p>
+</div>
+<div class="accordion">
+<div class="accordion-title">main: No such file or directory</div>
+<p>HeFESTo was not compiled. Repeat the Compile step of <a href="install.html">Install</a>; its last line
+should not contain <code>Error</code>.</p>
+</div>
+<div class="accordion">
+<div class="accordion-title">No such file or directory for setup_runs.sh</div>
+<p>Your copy of the code is older than the workshop files. Type the lines below, then
+set up the runs folder again.</p>
+<p><div class="codeblock"><pre><code class="language-bash">cd ~/HeFESTo
+git pull
+cd SRC
+make
+</code></pre></div></p>
+</div>
+<div class="accordion">
+<div class="accordion-title">An error after a line with quote marks</div>
+<p>The quotes were turned into curly ones, usually by email. Copy the line from this page
+instead.</p>
+</div>
+</div>
+<h2 id="a-new-calculation">A new calculation</h2>
+<p><div class="codeblock"><pre><code class="language-bash">cd ~/HeFESTo/RUNS/dmm/T1650
+~/HeFESTo/SRC/main &gt; screen.txt
+</code></pre></div></p>
+<p>Line 1 of <code>control</code> sets the conditions: <code>0,140,1400,1650,0,0,0,…</code> is 0 to 140 GPa in 1400
+intervals at 1650 K. Lines 4 to 11 hold the composition. Input files for depleted MORB
+mantle (<code>dmm</code>), basalt (<code>bas</code>) and harzburgite (<code>htz</code>) are set up for you; for another
+composition see <a href="compositions.html">Your own compositions</a>.</p>
+<p>For a new calculation, copy a folder under a new name and edit its <code>control</code>:
+<code>cp -r dmm/T1650 dmm/T1800</code>, then change 1650 on line 1. The copy keeps the correct
+line 13. Record, with every result, the parameter set and the code version that
+<code>git -C ~/HeFESTo log -1 --format=%h</code> prints.</p>
 <h2 id="the-control-file">The control file</h2>
 <p>The file is read by line number. There are no keywords and no comments.</p>
 <table>
@@ -228,49 +298,6 @@ phase fee
 0
 fee
 </code></pre></div></p>
-<h2 id="compositions">Compositions</h2>
-<p>Control files for depleted MORB mantle (<code>dmm</code>), basalt (<code>bas</code>) and harzburgite (<code>htz</code>)
-come with the code in <code>WORKSHOP/</code>. To convert a composition given in weight percent
-oxides, <code>bulk.py</code>, in <code>WORKSHOP/</code>, reads a file of oxides and prints the component block
-that <code>control</code> expects; minor oxides HeFESTo does not carry are added to the major
-components. It needs only Python:</p>
-<p><div class="codeblock"><pre><code class="language-bash">python3 ~/HeFESTo/WORKSHOP/bulk.py ~/HeFESTo/WORKSHOP/hart04dmm_oxides.txt
-</code></pre></div></p>
-<h2 id="the-composition-file">The composition file</h2>
-<p>A free-text title line, then one line per element with its weight percent as the oxide:</p>
-<p><div class="codeblock"><div class="code-title">hart04dmm_oxides.txt</div><pre><code class="language-text">Workman and Hart (2005), Table 3 Column: "Bulk DMM"
-Si      44.71
-Mg      38.73
-Fe      8.18
-Ca      3.17
-Al      3.98
-Na      0.13
-Cr      0.57
-Ti      0.13
-K       0.006
-P       0.019
-Mn      0.13
-Ni      0.24
-</code></pre></div></p>
-<p>Note that this list is longer than the component set HeFESTo uses. Ti, K, P, Mn, and Ni
-have no counterpart among the mantle phases in the parameter set; <code>bulk.py</code> adds them to the
-major components in a chemically sensible way rather than discarding them. You can list as
-many oxides as your source composition provides.</p>
-<p>The molar amounts are printed formatted as the component block of <code>control</code>
-(the leading space before <code>O</code> is deliberate; the columns are read positionally):</p>
-<p><div class="codeblock"><pre><code class="language-text">Si           3.78251     3.78251    0
-Mg           4.87225     4.87225    0
-Fe           0.60285     0.60285    0
-Ca           0.28661     0.28661    0
-Al           0.39583     0.39583    0
-Na           0.02192     0.02192    0
-Cr           0.03803     0.03803    0
- O          13.98849    13.98849    0
-</code></pre></div></p>
-<p>These numbers differ in the third decimal from the <code>dmm</code> control file above; both derive
-from Workman and Hart (2005). The control file is the ferric version for the current
-parameter set, where iron is multi-valent and the oxygen amount carries the
-disproportionation. Match the composition to the parameter set.</p>
 <h2 id="output">Output</h2>
 <p><code>fort.56</code> holds the physical properties: two header lines (the parameter set and the date,
 then the column names), and one row per point.</p>
@@ -366,25 +393,9 @@ and PREM below, with the temperature dependence of Stixrude and Lithgow-Bertello
 <em>EPSL</em>). Two features of the corrected velocities come from that model and not from the
 thermodynamics: a step at 648 km and a low-<em>Q</em> layer between 81.5 and 100 km. The
 uncorrected columns are smooth through both.</p>
-<h2 id="plot">Plot</h2>
-<p><code>hefesto_plotting.py</code>, in the runs folder, draws phase proportions with <em>V</em><sub>S</sub>, and
-density with <em>V</em><sub>S</sub> and <em>V</em><sub>P</sub>, against depth for one run. It needs
-numpy and matplotlib: <code>sudo apt install -y python3-numpy
-python3-matplotlib</code> on Ubuntu and WSL; on a Mac <code>python3 -m venv ~/plotenv</code> then
-<code>~/plotenv/bin/pip install numpy matplotlib</code>, and run the script with
-<code>~/plotenv/bin/python</code>.</p>
-<p><div class="codeblock"><pre><code class="language-bash">cd ~/HeFESTo/RUNS
-python3 hefesto_plotting.py dmm 1600
-</code></pre></div></p>
-<p>reads <code>dmm/T1600/fort.56</code> and <code>fort.66</code> and writes <code>dmm_1600_phase_stack.png</code> and
-<code>dmm_1600_rho_Vs_Vp.png</code> into <code>~/HeFESTo/RUNS</code>. Folder names must match what you type, capitals
-included. For a new calculation copy a folder, <code>cp -r dmm/T1600 dmm/T1800</code>, change line 1
-of its <code>control</code>, run <code>~/HeFESTo/SRC/main &gt; screen.txt</code> in it, and plot it the same
-way. The <a href="figures.html">wrappers</a> that make the figures of the lookup tables plot your own runs
-on the same axes.</p>
-    <div class="pager"><a href="install.html"><span class="lbl">Previous</span>Install</a><a class="nxt" href="theory.html"><span class="lbl">Next</span>Theory</a></div>
+    <div class="pager"><a href="install.html"><span class="lbl">Previous</span>Install</a><a class="nxt" href="compositions.html"><span class="lbl">Next</span>Your own compositions</a></div>
   </main>
-  <aside class="toc"><div class="t">On this page</div><a href="#the-control-file" class="lvl2">The control file</a><a href="#compositions" class="lvl2">Compositions</a><a href="#the-composition-file" class="lvl2">The composition file</a><a href="#output" class="lvl2">Output</a><a href="#plot" class="lvl2">Plot</a></aside>
+  <aside class="toc"><div class="t">On this page</div><a href="#set-up-the-runs-folder" class="lvl2">Set up the runs folder</a><a href="#run-the-test-calculation" class="lvl2">Run the test calculation</a><a href="#a-new-calculation" class="lvl2">A new calculation</a><a href="#the-control-file" class="lvl2">The control file</a><a href="#output" class="lvl2">Output</a></aside>
 </div>
 <footer class="foot">
   <div class="cols">
