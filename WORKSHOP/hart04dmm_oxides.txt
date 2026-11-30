@@ -1,0 +1,13 @@
+Workman and Hart (2005), Table 3 Column: "Bulk DMM"
+Si      44.71
+Mg      38.73
+Fe      8.18
+Ca      3.17
+Al      3.98
+Na      0.13
+Cr      0.57
+Ti      0.13
+K       0.006
+P       0.019
+Mn      0.13
+Ni      0.24

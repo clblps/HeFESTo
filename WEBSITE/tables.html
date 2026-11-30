@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lookup tables &middot; HeFESTo</title>
+<meta name="description" content="HeFESTo's output on a fine grid, along the basalt-harzburgite join">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="logo/hefestologo-digital.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">&#9776;</button>
+  <a class="brand" href="index.html"><img src="logo/hefestologo-digital.png" alt=""><b>HeFESTo</b><span>documentation</span></a>
+  <div class="spacer"></div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search&nbsp;&nbsp;/" autocomplete="off"
+      aria-label="Search documentation" aria-expanded="false" aria-controls="results">
+    <div id="results" role="listbox" aria-label="Search results"></div>
+  </div>
+  <a class="ghlink" href="tables.html">Lookup tables</a>
+  <a class="ghlink" href="https://github.com/stixrude/HeFESToRepository">GitHub &#8599;</a>
+</header>
+<div class="layout">
+  <nav class="side"><div class="grp">HeFESTo</div><a href="index.html">HeFESTo</a><a href="install.html">Install</a><a href="run.html">Run</a><a href="theory.html">Theory</a><div class="grp">Tables</div><a href="tables.html" class="active">Lookup tables</a><a href="figures.html">Figures</a><a href="parameter-sets.html">Parameter sets</a><div class="grp">About</div><a href="history.html">History</a><a href="citation.html">Citation and license</a></nav>
+  <main>
+    <h1>Lookup tables</h1>
+    <p class="lede">HeFESTo's output on a fine grid, along the basalt-harzburgite join</p>
+    <p>Planetary mantles are multi-mineralic and multi-lithological. The stable assemblage at each
+pressure and temperature sets the seismic signal and the dynamical state together, and it
+changes as a planet cools. No scaling from velocity to density, constant or depth-dependent,
+represents that, and neither do effective properties that smooth the transitions away. The
+tables are HeFESTo's output on a grid fine enough to keep them.</p>
+<h2 id="what-the-tables-are">What the tables are</h2>
+<p>Three compositions along the basalt-harzburgite join: basalt, depleted MORB mantle, and
+harzburgite; the mechanical mixture of basalt and harzburgite at basalt fraction
+<em>f</em> = 0.1804, which reproduces depleted MORB mantle; and the equilibrium assemblage of the
+same bulk composition. Mixtures for <em>f</em> from 0 to 1 in steps of 0.1 are the supplement.</p>
+<p>Each composition is tabulated as a function of pressure and temperature, and of pressure
+and entropy, every 0.01 GPa and 1 K over the mantle, and along adiabats from 1000 K to
+2000 K in steps of 50 K. The derivatives with respect to temperature of density and of the
+velocities are separated into the isomorphic part, the response of a fixed assemblage, and
+the metamorphic part, the response of the assemblage itself. A seismic wave sees only the
+first; a sinking slab sees both.</p>
+<p>All tables use parameter set 010123 (Stixrude and Lithgow-Bertelloni, 2024, <em>GJI</em>).</p>
+<h2 id="mechanical-mixture-or-equilibrium-assemblage">Mechanical mixture or equilibrium assemblage</h2>
+<p>Chemical diffusion in the mantle is slow, so basalt stirred into harzburgite for billions
+of years keeps its own assemblage. The mechanical mixture is the right description for most
+of the mantle, and it is what most geodynamic models assume. Its properties are the
+Voigt-Reuss-Hill average of the two lithologies, as in Xu et al. (2008, <em>EPSL</em>). The
+equilibrium assemblage is the limit of complete re-equilibration, appropriate where
+temperature, fluids or melt make kinetics fast. The two differ where it matters most: free
+silica and the aluminous phases of basalt survive in the mixture and are consumed in the
+equilibrium assemblage, and the discontinuities of the mixture are sharper.</p>
+<p>The two are shown side by side on the <a href="figures.html">Figures</a> page.</p>
+<h2 id="format">Format</h2>
+<p>Plain text with a header line naming the columns, in the order of <code>fort.56</code>, with the phase
+proportions in a companion file in the order of <code>fort.66</code>. Read them by column name, not by
+position.</p>
+<h2 id="where-they-are">Where they are</h2>
+<p>The first release, with parameter set 010123, is being computed with the current code. The
+tables are deposited on Zenodo, one record and DOI per release, and linked from this page as
+each is finished. The paper describing them is Lithgow-Bertelloni and Stixrude,
+<em>Thermodynamic Lookup Tables for Planetary Studies</em>, <em>GJI</em>, in preparation. Until then,
+write to <a href="mailto:lstixrude@epss.ucla.edu">lstixrude@epss.ucla.edu</a> or
+<a href="mailto:clb@epss.ucla.edu">clb@epss.ucla.edu</a>.</p>
+<h2 id="using-them-in-a-convection-code">Using them in a convection code</h2>
+<p>Interpolating density, expansivity and heat capacity on a pressure-temperature grid breaks
+the relations between them across a transition. The entropy method of Dannberg et al.
+(2022, <em>GJI</em>), implemented in ASPECT, uses pressure and entropy as the variables and carries
+the latent heat without an explicit term; the pressure-entropy tables are made for it.</p>
+    <div class="pager"><a href="theory.html"><span class="lbl">Previous</span>Theory</a><a class="nxt" href="figures.html"><span class="lbl">Next</span>Figures</a></div>
+  </main>
+  <aside class="toc"><div class="t">On this page</div><a href="#what-the-tables-are" class="lvl2">What the tables are</a><a href="#mechanical-mixture-or-equilibrium-assemblage" class="lvl2">Mechanical mixture or equilibrium assemblage</a><a href="#format" class="lvl2">Format</a><a href="#where-they-are" class="lvl2">Where they are</a><a href="#using-them-in-a-convection-code" class="lvl2">Using them in a convection code</a></aside>
+</div>
+<footer class="foot">
+  <div class="cols">
+    <div>
+      <h4>Code and data</h4>
+      <ul>
+        <li><a href="https://github.com/stixrude/HeFESToRepository">Source repository</a></li>
+        <li><a href="https://github.com/stixrude/HeFESTo_Parameters_010123">Parameter set 010123</a></li>
+        <li><a href="https://github.com/stixrude">All parameter sets</a></li>
+        <li><a href="tables.html">Lookup tables</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Authors</h4>
+      <ul>
+        <li><a href="https://sites.epss.ucla.edu/stixrude/">Stixrude Group, UCLA</a></li>
+        <li><a href="https://sites.epss.ucla.edu/lithgow-bertelloni/">Lithgow-Bertelloni Group, UCLA</a></li>
+        <li><a href="https://epss.ucla.edu/">EPSS, UCLA</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="run.html">Run</a></li>
+        <li><a href="citation.html">Citation and license</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:lstixrude@epss.ucla.edu">lstixrude@epss.ucla.edu</a></li>
+        <li><a href="mailto:clb@epss.ucla.edu">clb@epss.ucla.edu</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="credit">
+    <strong>HeFESTo</strong> &mdash; Helmholtz Free Energy Self-consistent Thermodynamics.
+    Developed by Lars Stixrude and Carolina Lithgow-Bertelloni (2005&ndash;), Department of
+    Earth, Planetary and Space Sciences, University of California, Los Angeles.<br>
+    Please cite Stixrude &amp; Lithgow-Bertelloni 2005, 2011, 2022 and 2024, plus the paper
+    specifying the parameter set used. See <a href="citation.html">Citation and license</a>.
+  </div>
+</footer>
+<script src="search-index.js"></script>
+<script src="search.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[
+    {left:'$$',right:'$$',display:true},
+    {left:'$',right:'$',display:false}],throwOnError:false})"></script>
+</body>
+</html>

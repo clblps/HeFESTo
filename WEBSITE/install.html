@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install &middot; HeFESTo</title>
+<meta name="description" content="Installing HeFESTo on a Mac, on Windows and on Linux">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="logo/hefestologo-digital.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">&#9776;</button>
+  <a class="brand" href="index.html"><img src="logo/hefestologo-digital.png" alt=""><b>HeFESTo</b><span>documentation</span></a>
+  <div class="spacer"></div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search&nbsp;&nbsp;/" autocomplete="off"
+      aria-label="Search documentation" aria-expanded="false" aria-controls="results">
+    <div id="results" role="listbox" aria-label="Search results"></div>
+  </div>
+  <a class="ghlink" href="tables.html">Lookup tables</a>
+  <a class="ghlink" href="https://github.com/stixrude/HeFESToRepository">GitHub &#8599;</a>
+</header>
+<div class="layout">
+  <nav class="side"><div class="grp">HeFESTo</div><a href="index.html">HeFESTo</a><a href="install.html" class="active">Install</a><a href="run.html">Run</a><a href="theory.html">Theory</a><div class="grp">Tables</div><a href="tables.html">Lookup tables</a><a href="figures.html">Figures</a><a href="parameter-sets.html">Parameter sets</a><div class="grp">About</div><a href="history.html">History</a><a href="citation.html">Citation and license</a></nav>
+  <main>
+    <h1>Install</h1>
+    <p class="lede">Installing HeFESTo on a Mac, on Windows and on Linux</p>
+    <p>HeFESTo is Fortran and is compiled on your own computer. You need <code>gfortran</code>, <code>make</code>,
+<code>git</code>, NLopt, and LAPACK and BLAS; on a Mac, Apple's Accelerate framework supplies LAPACK
+and BLAS. The makefile recognizes macOS or Linux by itself: nothing is edited before typing
+<code>make</code>.</p>
+<p>Every route below ends with the same layout, which the exercises and the plotting script
+expect:</p>
+<p><div class="codeblock"><pre><code>~/HeFESTo/SRC/            the code; the executable is main
+~/HeFESTo/PAR/inv010123/  the parameter set
+~/HeFESTo/RUNS/           one folder per calculation, each with its input file control,
+                          and the plotting script
+</code></pre></div></p>
+<h2 id="mac-with-an-apple-chip">Mac with an Apple chip</h2>
+<p>Apple menu, About This Mac, shows "Chip: Apple M…". For an Intel Mac see
+<a href="#intel-macs">Intel Macs</a>. Open Terminal (Cmd+Space, type Terminal, Enter) and type or
+paste each box exactly as shown, pressing Enter after each line.</p>
+<div class="steps">
+<div class="step">
+<div class="step-title">Install Apple's command-line tools</div>
+<p>The part of Xcode that compiling needs; the full Xcode app is not required. A window
+opens; click Install. If Terminal says they are already installed, go on.</p>
+<p><div class="codeblock"><pre><code class="language-bash">xcode-select --install
+</code></pre></div></p>
+</div>
+<div class="step">
+<div class="step-title">Install Homebrew</div>
+<p>Enter your Mac password when asked; nothing appears on screen while you type it.</p>
+<p><div class="codeblock"><pre><code class="language-bash">/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+</code></pre></div></p>
+<p>When it ends with "Next steps", copy the commands listed there into Terminal and press
+Enter. Then close Terminal and open it again.</p>
+</div>
+<div class="step">
+<div class="step-title">Install the Fortran compiler and NLopt</div>
+<p>The linear-algebra libraries are already part of macOS.</p>
+<p><div class="codeblock"><pre><code class="language-bash">brew install gcc nlopt
+</code></pre></div></p>
+</div>
+<div class="step">
+<div class="step-title">Download the code and the parameter files</div>
+<p>They go into your home folder, in a folder named <code>HeFESTo</code>: the code is in <code>HeFESTo/SRC</code> and the parameter files in <code>HeFESTo/PAR</code>.</p>
+<p><div class="codeblock"><pre><code class="language-bash">cd ~
+git clone https://github.com/stixrude/HeFESToRepository.git HeFESTo
+</code></pre></div></p>
+</div>
+<div class="step">
+<div class="step-title">Compile</div>
+<p><div class="codeblock"><pre><code class="language-bash">cd ~/HeFESTo/SRC
+make
+</code></pre></div></p>
+<p>Thousands of warnings scroll past; ignore them.</p>
+</div>
+<div class="step">
+<div class="step-title">Make the folder where calculations are run</div>
+<p><div class="codeblock"><pre><code class="language-bash">bash ~/HeFESTo/WORKSHOP/setup_runs.sh
+sed -i.bak "13s|.*|$HOME/HeFESTo/PAR/inv010123|" ~/HeFESTo/RUNS/*/T*/control
+</code></pre></div></p>
+<p>The first line makes a folder called <code>RUNS</code> inside <code>HeFESTo</code>. It holds the plotting
+script and one folder for each calculation, named for its composition and temperature
+(<code>dmm/T1600</code> is depleted mantle at 1600 K), with an input file called <code>control</code> in
+each. The <code>sed</code> line writes the location of the parameter files into every input file.</p>
+</div>
+<div class="step">
+<div class="step-title">Run the test calculation</div>
+<p><div class="codeblock"><pre><code class="language-bash">cd ~/HeFESTo/RUNS/dmm/T1600
+~/HeFESTo/SRC/main &gt; screen.txt
+tail -n 3 fort.56
+</code></pre></div></p>
+<p>The last word on each of the three lines printed should be <code>pv</code>, <code>ppv</code>, <code>ppv</code>. If so,
+HeFESTo is installed. To open this folder in Finder, type <code>open .</code> in Terminal.</p>
+</div>
+</div>
+<h3 id="intel-macs">Intel Macs</h3>
+<p>Homebrew stopped installing on Intel Macs in September 2026. Instead, run Ubuntu inside the
+Mac with Multipass (needs macOS 14 or later and an administrator account). Download and
+install Multipass from <a href="https://canonical.com/multipass/install">canonical.com/multipass/install</a>.
+Then, in Terminal, create and enter an Ubuntu machine:</p>
+<p><div class="codeblock"><pre><code class="language-bash">multipass launch --name hefesto
+multipass shell hefesto
+</code></pre></div></p>
+<p>The line now starts with <code>ubuntu@hefesto:~$</code>. Follow steps 4 to 8 of the
+<a href="#windows">Windows</a> instructions. To leave Ubuntu, type <code>exit</code>; to return later, type
+<code>multipass shell hefesto</code>. To copy a figure to the Mac's Desktop, type this in Terminal,
+not in Ubuntu:</p>
+<p><div class="codeblock"><pre><code class="language-bash">multipass transfer hefesto:/home/ubuntu/HeFESTo/RUNS/dmm_1600_phase_stack.png ~/Desktop
+</code></pre></div></p>
+<h3 id="if-something-goes-wrong-on-a-mac">If something goes wrong on a Mac</h3>
+<div class="accordions">
+<div class="accordion">
+<div class="accordion-title">Insufficient permissions to install Homebrew, or Homebrew cannot be installed because…</div>
+<p>Your account is not an administrator, or the university blocks Homebrew. Common on
+university-managed Macs; ask IT.</p>
+</div>
+<div class="accordion">
+<div class="accordion-title">Homebrew on macOS is only supported on Apple Silicon processors!</div>
+<p>This is an Intel Mac. See <a href="#intel-macs">Intel Macs</a>.</p>
+</div>
+<div class="accordion">
+<div class="accordion-title">command not found: brew, or gfortran: No such file or directory</div>
+<p>Terminal cannot find Homebrew. Type the line below, then close Terminal, open it again,
+and continue.</p>
+<p><div class="codeblock"><pre><code class="language-bash">echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' &gt;&gt; ~/.zprofile
+</code></pre></div></p>
+</div>
+<div class="accordion">
+<div class="accordion-title">library 'nlopt' not found</div>
+<p>Step 3 did not finish. Run it again.</p>
+</div>
+<div class="accordion">
+<div class="accordion-title">library 'System' not found, or xcrun: error</div>
+<p>Apple's command-line tools are missing or out of date. Repeat step 1, then step 5.</p>
+</div>
+<div class="accordion">
+<div class="accordion-title">Other errors in step 5, often mentioning conda or /usr/local</div>
+<p>An active conda environment, or an old gfortran from hpc.sourceforge.net, is being used
+in place of Homebrew's. Type the lines below (<code>command not found: conda</code> is fine). The
+second line should print <code>/opt/homebrew/bin/gfortran</code>; if it does not, ask for help.</p>
+<p><div class="codeblock"><pre><code class="language-bash">conda deactivate
+which gfortran
+cd ~/HeFESTo/SRC
+make clean
+make
+</code></pre></div></p>
+</div>
+<div class="accordion">
+<div class="accordion-title">Fortran runtime error: End of file</div>
+<p>The <code>sed</code> line of step 6 was not typed, or the <code>HeFESTo</code> folder was moved deeper into
+other folders (HeFESTo cannot read long folder paths, so keep it in your home folder as
+step 4 does). Repeat step 6, then step 7.</p>
+</div>
+<div class="accordion">
+<div class="accordion-title">No such file or directory for setup_runs.sh</div>
+<p>Your copy of the code is older than the workshop files. Type the lines below, then
+repeat step 6.</p>
+<p><div class="codeblock"><pre><code class="language-bash">cd ~/HeFESTo
+git pull
+cd SRC
+make
+</code></pre></div></p>
+</div>
+<div class="accordion">
+<div class="accordion-title">no matches found, or permission denied, after a line with quote marks</div>
+<p>The quotes were turned into curly ones, usually by email. Copy the line from this page
+instead.</p>
+</div>
+</div>
+<h2 id="windows">Windows</h2>
+<p>HeFESTo runs inside the Windows Subsystem for Linux (WSL), a Linux system built into
+Windows. Commands go in two kinds of window: PowerShell (lines start with <code>PS C:\...&gt;</code>)
+and Ubuntu (lines start with <code>yourname@...:~$</code>). Type or paste each box exactly as shown,
+pressing Enter after each line.</p>
+<h3 id="part-1-install-the-linux-subsystem-steps-1-to-3">Part 1. Install the Linux subsystem (steps 1 to 3)</h3>
+<p>You need Windows 11, or Windows 10 version 2004 or later.</p>
+<h3 id="part-2-install-hefesto-steps-4-to-8">Part 2. Install HeFESTo (steps 4 to 8)</h3>
+<p>From step 4 on, everything is typed in the Ubuntu window. To paste, right-click in the
+window. If Windows warns that you are pasting several lines, choose Paste anyway. Nothing
+needs to be downloaded in a web browser: the commands put every file where HeFESTo expects
+it.</p>
+<div class="steps">
+<div class="step">
+<div class="step-title">Install WSL</div>
+<p>Right-click the Start button and choose Terminal (Admin). On Windows 10 this is called
+Windows PowerShell (Admin). Type:</p>
+<p><div class="codeblock"><pre><code class="language-powershell">wsl --install
+</code></pre></div></p>
+</div>
+<div class="step">
+<div class="step-title">Restart</div>
+<p>When it finishes, restart the computer.</p>
+</div>
+<div class="step">
+<div class="step-title">Open Ubuntu</div>
+<p>Open Ubuntu from the Start menu and choose a username and password. Nothing appears
+while you type the password; this is normal. You will need it in step 4.</p>
+</div>
+<div class="step">
+<div class="step-title">Install the compiler and libraries</div>
+<p>In the Ubuntu window. Enter your Ubuntu password when asked.</p>
+<p><div class="codeblock"><pre><code class="language-bash">sudo sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+sudo apt update
+sudo apt install -y build-essential gfortran git
+sudo apt install -y libnlopt-dev liblapack-dev libblas-dev
+</code></pre></div></p>
+<p>The first line switches downloads to https, which university networks are more likely
+to allow.</p>
+</div>
+<div class="step">
+<div class="step-title">Download the code and the parameter files</div>
+<p>They go into your home folder, in a folder named <code>HeFESTo</code>: the code is in <code>HeFESTo/SRC</code> and the parameter files in <code>HeFESTo/PAR</code>.</p>
+<p><div class="codeblock"><pre><code class="language-bash">cd ~
+git clone https://github.com/stixrude/HeFESToRepository.git HeFESTo
+</code></pre></div></p>
+</div>
+<div class="step">
+<div class="step-title">Compile</div>
+<p><div class="codeblock"><pre><code class="language-bash">cd ~/HeFESTo/SRC
+make
+</code></pre></div></p>
+<p>Thousands of warnings scroll past; ignore them.</p>
+</div>
+<div class="step">
+<div class="step-title">Make the folder where calculations are run</div>
+<p><div class="codeblock"><pre><code class="language-bash">bash ~/HeFESTo/WORKSHOP/setup_runs.sh
+sed -i "13s|.*|$HOME/HeFESTo/PAR/inv010123|" ~/HeFESTo/RUNS/*/T*/control
+</code></pre></div></p>
+<p>The first line makes a folder called <code>RUNS</code> inside <code>HeFESTo</code>. It holds the plotting
+script and one folder for each calculation, named for its composition and temperature
+(<code>dmm/T1600</code> is depleted mantle at 1600 K), with an input file called <code>control</code> in
+each. The <code>sed</code> line writes the location of the parameter files into every input file.</p>
+</div>
+<div class="step">
+<div class="step-title">Run the test calculation</div>
+<p><div class="codeblock"><pre><code class="language-bash">cd ~/HeFESTo/RUNS/dmm/T1600
+~/HeFESTo/SRC/main &gt; screen.txt
+tail -n 3 fort.56
+</code></pre></div></p>
+<p>The last word on each of the three lines printed should be <code>pv</code>, <code>ppv</code>, <code>ppv</code>. If so,
+HeFESTo is installed. Type <code>explorer.exe .</code> to see your files in Windows.</p>
+</div>
+</div>
+<h3 id="on-a-university-managed-laptop">On a university-managed laptop</h3>
+<p>Managed laptops often block Ubuntu's internet access, so step 4 or 5 stops with
+<code>connection timed out</code> or <code>Unable to fetch</code>. The fix is to let Ubuntu share the Windows
+connection. Type the following in PowerShell, not in Ubuntu.</p>
+<p>First, update WSL, then check its version. The last line should print <code>WSL version: 2.</code>
+followed by more numbers.</p>
+<p><div class="codeblock"><pre><code class="language-powershell">wsl --update
+wsl --version
+</code></pre></div></p>
+<p>If <code>--update</code> is refused, install Windows Subsystem for Linux from the Microsoft Store
+instead. Then write the setting and restart WSL:</p>
+<p><div class="codeblock"><pre><code class="language-powershell">$lines = "[wsl2]","networkingMode=mirrored","dnsTunneling=true","autoProxy=true"
+Set-Content -Path "$env:USERPROFILE\.wslconfig" -Value $lines -Encoding ascii
+wsl --shutdown
+</code></pre></div></p>
+<p>Open Ubuntu from the Start menu and repeat step 4. If it still fails, try the laptop on a
+phone hotspot. If that fails too, the laptop itself blocks WSL: ask IT to "allow network
+access for WSL (Windows Subsystem for Linux)", or install on a personal computer.</p>
+<h3 id="if-something-goes-wrong-on-windows">If something goes wrong on Windows</h3>
+<div class="accordions">
+<div class="accordion">
+<div class="accordion-title">Step 1 fails</div>
+<p>Virtualization is switched off in the computer's BIOS settings (listed as Intel VT-x or
+AMD-V). Switch it on and repeat step 1, or on a managed laptop ask IT.</p>
+</div>
+<div class="accordion">
+<div class="accordion-title">command not found after a wsl, $lines or Set-Content line</div>
+<p>It was typed in Ubuntu. These lines belong in PowerShell; open it from the Start menu.</p>
+</div>
+<div class="accordion">
+<div class="accordion-title">Unknown key when Ubuntu opens</div>
+<p>WSL is too old for the setting. Update it as described above.</p>
+</div>
+<div class="accordion">
+<div class="accordion-title">Unable to locate package, or cannot find -lnlopt</div>
+<p>Step 4 did not finish. Run it again.</p>
+</div>
+<div class="accordion">
+<div class="accordion-title">Fortran runtime error: End of file</div>
+<p>The <code>sed</code> line of step 7 was not typed (repeat step 7, then step 8), or the <code>HeFESTo</code>
+folder was moved deeper into other folders. HeFESTo cannot read long folder paths, so
+keep it in your home folder as step 5 does.</p>
+</div>
+<div class="accordion">
+<div class="accordion-title">main: No such file or directory</div>
+<p>HeFESTo was not compiled. Repeat step 6; its last line should not contain <code>Error</code>.</p>
+</div>
+<div class="accordion">
+<div class="accordion-title">No such file or directory for setup_runs.sh</div>
+<p>Your copy of the code is older than the workshop files. Type the lines below, then
+repeat step 7.</p>
+<p><div class="codeblock"><pre><code class="language-bash">cd ~/HeFESTo
+git pull
+cd SRC
+make
+</code></pre></div></p>
+</div>
+<div class="accordion">
+<div class="accordion-title">No such file or directory, or Is a directory, after a line with quote marks</div>
+<p>The quotes were turned into curly ones, usually by email. Copy the line from this page
+instead.</p>
+</div>
+</div>
+<h2 id="linux">Linux</h2>
+<p>On Ubuntu or Debian, follow Part 2 (steps 4 to 8) of the <a href="#windows">Windows</a> instructions.
+You can skip the first line of step 4.</p>
+<p>On other distributions, install <code>gfortran</code>, <code>make</code>, <code>git</code>, NLopt, LAPACK and BLAS with your
+package manager, then continue from step 5. For example:</p>
+<p><div class="codeblock"><pre><code class="language-bash"># Fedora
+sudo dnf install -y gcc-gfortran make git nlopt-devel lapack-devel blas-devel
+
+# Arch
+sudo pacman -S gcc-fortran make git nlopt lapack blas
+</code></pre></div></p>
+<h2 id="for-experienced-users">For experienced users</h2>
+<p>The installation in brief, and what HeFESTo needs to find where, so that you can organize
+your files as you like.</p>
+<h3 id="install">Install</h3>
+<p>Mac with an Apple chip, after installing Homebrew from <a href="https://brew.sh">brew.sh</a>:</p>
+<p><div class="codeblock"><pre><code class="language-bash">xcode-select --install
+brew install gcc nlopt
+</code></pre></div></p>
+<p>Ubuntu, Debian, or Ubuntu under Windows (WSL, Part 1 of the Windows guide):</p>
+<p><div class="codeblock"><pre><code class="language-bash">sudo apt install -y build-essential gfortran git libnlopt-dev liblapack-dev libblas-dev
+</code></pre></div></p>
+<p>Then, on any system:</p>
+<p><div class="codeblock"><pre><code class="language-bash">cd ~
+git clone https://github.com/stixrude/HeFESToRepository.git HeFESTo
+cd HeFESTo/SRC
+make
+</code></pre></div></p>
+<p>To update later, type <code>git pull</code> in <code>HeFESTo</code> and <code>make</code> in <code>HeFESTo/SRC</code>; type <code>make clean</code> first
+if you have changed compiler.</p>
+<h3 id="on-a-cluster-without-administrator-rights">On a cluster without administrator rights</h3>
+<p>Load <code>gfortran</code> and <code>cmake</code> modules and, if NLopt is not installed, build it in your home
+folder:</p>
+<p><div class="codeblock"><pre><code class="language-bash">git clone https://github.com/stevengj/nlopt.git
+cd nlopt; mkdir build; cd build
+cmake .. -DCMAKE_INSTALL_PREFIX=$HOME/local -DCMAKE_INSTALL_LIBDIR=lib -DNLOPT_PYTHON=OFF -DNLOPT_SWIG=OFF -DNLOPT_OCTAVE=OFF -DNLOPT_MATLAB=OFF -DNLOPT_GUILE=OFF
+make install
+</code></pre></div></p>
+<p>Then compile HeFESTo with the library location on the <code>make</code> line. If <code>-llapack -lblas</code>
+are not found, use your cluster's library instead, for example <code>-lopenblas</code>.</p>
+<p><div class="codeblock"><pre><code class="language-bash">make LIBS="-L$HOME/local/lib -Wl,-rpath,$HOME/local/lib -lnlopt -llapack -lblas -lm"
+</code></pre></div></p>
+<p>The repository ships its own <code>nlopt.f</code> interface, so NLopt 2.8 and later, which no longer
+install one, are fine.</p>
+<h3 id="what-hefesto-needs-to-find-where">What HeFESTo needs to find where</h3>
+<ul>
+<li>HeFESTo reads its input from a file called <code>control</code> in the folder it is started from,
+  and writes its output there: about fifteen <code>fort.*</code> files that overwrite those of the
+  previous run. Every calculation therefore needs its own folder, and none should run
+  inside <code>HeFESTo</code>.</li>
+<li>Line 13 of <code>control</code> (in general line 4 + c + 1, with c the number of components on
+  line 2) gives the parameter folder as a full path, such as <code>/Users/&lt;username&gt;/HeFESTo/PAR/inv010123</code> or
+  <code>/home/&lt;username&gt;/HeFESTo/PAR/inv010123</code>. HeFESTo does not expand <code>~</code> or <code>$HOME</code>, and it adds <code>/PHASE/</code>
+  and a file name to the path inside an 80-character field, so keep the path short. A
+  path that is too long ends in <code>Fortran runtime error: End of file</code>.</li>
+<li><code>hefesto_plotting.py</code> is run from the folder that holds <code>&lt;composition&gt;/T&lt;temperature&gt;</code>.
+  Given <code>dmm 1650</code>, it reads <code>dmm/T1650/fort.66</code> and <code>fort.56</code> below the current folder
+  and writes its two PNG files into the current folder.</li>
+</ul>
+<p>Your home folder is <code>/Users/&lt;username&gt;</code> on a Mac, <code>/home/&lt;username&gt;</code> on Linux and WSL, and
+<code>/home/ubuntu</code> under Multipass; <code>~</code> and <code>$HOME</code> stand for it, and <code>whoami</code> prints
+<code>&lt;username&gt;</code>. Under WSL, <code>&lt;username&gt;</code> is the name you chose when Ubuntu first started, not
+your Windows name; <code>explorer.exe .</code> opens the current folder in Windows, and the Windows
+<code>C:</code> drive is <code>/mnt/c</code>. Keep HeFESTo work in the Ubuntu home folder rather than under
+<code>/mnt/c</code>, which is slow and makes paths long.</p>
+<h3 id="set-up-the-runs-folder">Set up the runs folder</h3>
+<p>The code carries the workshop control files and the plotting script in its <code>WORKSHOP</code>
+folder. One command lays them out, and the <code>sed</code> line writes your parameter folder into
+every control file:</p>
+<p><div class="codeblock"><pre><code class="language-bash">bash ~/HeFESTo/WORKSHOP/setup_runs.sh
+sed -i.bak "13s|.*|$HOME/HeFESTo/PAR/inv010123|" ~/HeFESTo/RUNS/*/T*/control
+</code></pre></div></p>
+<p>To put the runs elsewhere, give the folder to the script
+(<code>bash …/setup_runs.sh ~/Research/hefesto_runs</code>) and to the <code>sed</code> line. If the parameters
+live elsewhere, put their path in the <code>sed</code> line. The script never overwrites a file, so it
+is safe to run again.</p>
+<h3 id="run-a-calculation">Run a calculation</h3>
+<p><div class="codeblock"><pre><code class="language-bash">cd ~/HeFESTo/RUNS/dmm/T1650
+~/HeFESTo/SRC/main &gt; screen.txt
+</code></pre></div></p>
+<p><code>screen.txt</code> keeps what HeFESTo prints; <code>fort.56</code> holds the physical properties and
+<code>fort.66</code> the phase proportions. Line 1 of <code>control</code> sets the conditions:
+<code>0,140,1400,1650,0,0,0,…</code> is 0 to 140 GPa in 1400 intervals at 1650 K. Lines 4 to 11 hold
+the composition. <a href="run.html">Input files</a> gives every field.</p>
+<p>For a new calculation, copy a folder under a new name and edit its <code>control</code>:
+<code>cp -r dmm/T1650 dmm/T1800</code>, then change 1650 on line 1. The copy keeps the correct
+line 13. Record, with every result, the parameter set and the code version that
+<code>git -C ~/HeFESTo log -1 --format=%h</code> prints.</p>
+<h2 id="the-test-calculation">The test calculation</h2>
+<p>The test calculation in each guide is the benchmark in <code>BENCHMARK/</code>: depleted MORB mantle
+at the entropy of a 1600 K adiabat, 0 to 140 GPa in 10 GPa steps. <code>tail -n 3 fort.56</code> ends
+in <code>pv</code>, <code>ppv</code>, <code>ppv</code>, and your <code>fort.56</code> should match <code>BENCHMARK/fort.56</code> in the phases
+and to better than one part in 10⁵ in density, velocities and temperature.</p>
+    <div class="pager"><a href="index.html"><span class="lbl">Previous</span>HeFESTo</a><a class="nxt" href="run.html"><span class="lbl">Next</span>Run</a></div>
+  </main>
+  <aside class="toc"><div class="t">On this page</div><a href="#mac-with-an-apple-chip" class="lvl2">Mac with an Apple chip</a><a href="#intel-macs" class="lvl3">Intel Macs</a><a href="#if-something-goes-wrong-on-a-mac" class="lvl3">If something goes wrong on a Mac</a><a href="#windows" class="lvl2">Windows</a><a href="#part-1-install-the-linux-subsystem-steps-1-to-3" class="lvl3">Part 1. Install the Linux subsystem (steps 1 to 3)</a><a href="#part-2-install-hefesto-steps-4-to-8" class="lvl3">Part 2. Install HeFESTo (steps 4 to 8)</a><a href="#on-a-university-managed-laptop" class="lvl3">On a university-managed laptop</a><a href="#if-something-goes-wrong-on-windows" class="lvl3">If something goes wrong on Windows</a><a href="#linux" class="lvl2">Linux</a><a href="#for-experienced-users" class="lvl2">For experienced users</a><a href="#install" class="lvl3">Install</a><a href="#on-a-cluster-without-administrator-rights" class="lvl3">On a cluster without administrator rights</a><a href="#what-hefesto-needs-to-find-where" class="lvl3">What HeFESTo needs to find where</a><a href="#set-up-the-runs-folder" class="lvl3">Set up the runs folder</a><a href="#run-a-calculation" class="lvl3">Run a calculation</a><a href="#the-test-calculation" class="lvl2">The test calculation</a></aside>
+</div>
+<footer class="foot">
+  <div class="cols">
+    <div>
+      <h4>Code and data</h4>
+      <ul>
+        <li><a href="https://github.com/stixrude/HeFESToRepository">Source repository</a></li>
+        <li><a href="https://github.com/stixrude/HeFESTo_Parameters_010123">Parameter set 010123</a></li>
+        <li><a href="https://github.com/stixrude">All parameter sets</a></li>
+        <li><a href="tables.html">Lookup tables</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Authors</h4>
+      <ul>
+        <li><a href="https://sites.epss.ucla.edu/stixrude/">Stixrude Group, UCLA</a></li>
+        <li><a href="https://sites.epss.ucla.edu/lithgow-bertelloni/">Lithgow-Bertelloni Group, UCLA</a></li>
+        <li><a href="https://epss.ucla.edu/">EPSS, UCLA</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="run.html">Run</a></li>
+        <li><a href="citation.html">Citation and license</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:lstixrude@epss.ucla.edu">lstixrude@epss.ucla.edu</a></li>
+        <li><a href="mailto:clb@epss.ucla.edu">clb@epss.ucla.edu</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="credit">
+    <strong>HeFESTo</strong> &mdash; Helmholtz Free Energy Self-consistent Thermodynamics.
+    Developed by Lars Stixrude and Carolina Lithgow-Bertelloni (2005&ndash;), Department of
+    Earth, Planetary and Space Sciences, University of California, Los Angeles.<br>
+    Please cite Stixrude &amp; Lithgow-Bertelloni 2005, 2011, 2022 and 2024, plus the paper
+    specifying the parameter set used. See <a href="citation.html">Citation and license</a>.
+  </div>
+</footer>
+<script src="search-index.js"></script>
+<script src="search.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[
+    {left:'$$',right:'$$',display:true},
+    {left:'$',right:'$',display:false}],throwOnError:false})"></script>
+</body>
+</html>

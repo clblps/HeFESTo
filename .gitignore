@@ -1,1 +1,6 @@
 *.o
+SRC/main
+WEBSITE/site/
+.DS_Store
+__pycache__/
+RUNS/

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parameter sets &middot; HeFESTo</title>
+<meta name="description" content="The calibrations, and what to cite for each">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="logo/hefestologo-digital.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">&#9776;</button>
+  <a class="brand" href="index.html"><img src="logo/hefestologo-digital.png" alt=""><b>HeFESTo</b><span>documentation</span></a>
+  <div class="spacer"></div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search&nbsp;&nbsp;/" autocomplete="off"
+      aria-label="Search documentation" aria-expanded="false" aria-controls="results">
+    <div id="results" role="listbox" aria-label="Search results"></div>
+  </div>
+  <a class="ghlink" href="tables.html">Lookup tables</a>
+  <a class="ghlink" href="https://github.com/stixrude/HeFESToRepository">GitHub &#8599;</a>
+</header>
+<div class="layout">
+  <nav class="side"><div class="grp">HeFESTo</div><a href="index.html">HeFESTo</a><a href="install.html">Install</a><a href="run.html">Run</a><a href="theory.html">Theory</a><div class="grp">Tables</div><a href="tables.html">Lookup tables</a><a href="figures.html">Figures</a><a href="parameter-sets.html" class="active">Parameter sets</a><div class="grp">About</div><a href="history.html">History</a><a href="citation.html">Citation and license</a></nav>
+  <main>
+    <h1>Parameter sets</h1>
+    <p class="lede">The calibrations, and what to cite for each</p>
+    <p>The code holds the formalism; the numbers live in the parameter sets, one per calibration,
+named by their calibration date. All five come with the code, in <code>PAR/</code>; each also has its
+own repository. A HeFESTo result is not reproducible without
+the name of the set, and each set has its own citation in addition to the four formalism
+papers.</p>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Cite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/stixrude/HeFESTo_Parameters_010123">HeFESTo_Parameters_010123</a>, current</td>
+<td>Stixrude, L. and C. Lithgow-Bertelloni (2024), Thermodynamics of mantle minerals – III. The role of iron, <em>GJI</em>, <strong>237</strong>, 1699–1733, doi:<a href="https://doi.org/10.1093/gji/ggae126">10.1093/gji/ggae126</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/stixrude/HeFESTo_parameters_010121">HeFESTo_parameters_010121</a></td>
+<td>Stixrude, L. and C. Lithgow-Bertelloni (2022), Thermal expansivity, heat capacity and bulk modulus of the mantle, <em>GJI</em>, <strong>228</strong>, 1119–1149, doi:<a href="https://doi.org/10.1093/gji/ggab394">10.1093/gji/ggab394</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/stixrude/HeFESTo_Parameters_310516">HeFESTo_Parameters_310516</a></td>
+<td>Bao, X., C. Lithgow-Bertelloni, M. Jackson and B. Romanowicz (2022), On the relative temperatures of Earth's volcanic hotspots and mid-ocean ridges, <em>Science</em>, <strong>375</strong>, 57–61, doi:<a href="https://doi.org/10.1126/science.abj8944">10.1126/science.abj8944</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/stixrude/HeFESTo_Parameters_270914">HeFESTo_Parameters_270914</a></td>
+<td>Wei, S. S., P. M. Shearer, C. Lithgow-Bertelloni, L. Stixrude and D. Tian (2020), Oceanic plateau of the Hawaiian mantle plume head subducted to the uppermost lower mantle, <em>Science</em>, <strong>370</strong>, 983–987, doi:<a href="https://doi.org/10.1126/science.abd0312">10.1126/science.abd0312</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/stixrude/HeFESTo_Parameters_251010">HeFESTo_Parameters_251010</a></td>
+<td>Stixrude, L. and C. Lithgow-Bertelloni (2011), Thermodynamics of mantle minerals – II. Phase equilibria, <em>GJI</em>, <strong>184</strong>, 1180–1213, doi:<a href="https://doi.org/10.1111/j.1365-246X.2010.04890.x">10.1111/j.1365-246X.2010.04890.x</a></td>
+</tr>
+</tbody>
+</table>
+<p>To reproduce a published result, use the set that paper cites. For new work use the current
+set and name it in your methods. Sets calibrated before 2024 do not contain the iron
+treatment. Each repository's README names end-members that are still being optimized;
+using one does not produce an error, it produces a plausible wrong answer. New sets appear
+over time; check <a href="https://github.com/stixrude">github.com/stixrude</a> before starting.</p>
+<p>The parameter sets may be downloaded and used, not redistributed in modified form.</p>
+    <div class="pager"><a href="figures.html"><span class="lbl">Previous</span>Figures</a><a class="nxt" href="history.html"><span class="lbl">Next</span>History</a></div>
+  </main>
+  <aside class="toc"><div class="t">On this page</div></aside>
+</div>
+<footer class="foot">
+  <div class="cols">
+    <div>
+      <h4>Code and data</h4>
+      <ul>
+        <li><a href="https://github.com/stixrude/HeFESToRepository">Source repository</a></li>
+        <li><a href="https://github.com/stixrude/HeFESTo_Parameters_010123">Parameter set 010123</a></li>
+        <li><a href="https://github.com/stixrude">All parameter sets</a></li>
+        <li><a href="tables.html">Lookup tables</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Authors</h4>
+      <ul>
+        <li><a href="https://sites.epss.ucla.edu/stixrude/">Stixrude Group, UCLA</a></li>
+        <li><a href="https://sites.epss.ucla.edu/lithgow-bertelloni/">Lithgow-Bertelloni Group, UCLA</a></li>
+        <li><a href="https://epss.ucla.edu/">EPSS, UCLA</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="run.html">Run</a></li>
+        <li><a href="citation.html">Citation and license</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:lstixrude@epss.ucla.edu">lstixrude@epss.ucla.edu</a></li>
+        <li><a href="mailto:clb@epss.ucla.edu">clb@epss.ucla.edu</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="credit">
+    <strong>HeFESTo</strong> &mdash; Helmholtz Free Energy Self-consistent Thermodynamics.
+    Developed by Lars Stixrude and Carolina Lithgow-Bertelloni (2005&ndash;), Department of
+    Earth, Planetary and Space Sciences, University of California, Los Angeles.<br>
+    Please cite Stixrude &amp; Lithgow-Bertelloni 2005, 2011, 2022 and 2024, plus the paper
+    specifying the parameter set used. See <a href="citation.html">Citation and license</a>.
+  </div>
+</footer>
+<script src="search-index.js"></script>
+<script src="search.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[
+    {left:'$$',right:'$$',display:true},
+    {left:'$',right:'$',display:false}],throwOnError:false})"></script>
+</body>
+</html>

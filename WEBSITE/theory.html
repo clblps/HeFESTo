@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theory &middot; HeFESTo</title>
+<meta name="description" content="One free energy for every property">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="logo/hefestologo-digital.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">&#9776;</button>
+  <a class="brand" href="index.html"><img src="logo/hefestologo-digital.png" alt=""><b>HeFESTo</b><span>documentation</span></a>
+  <div class="spacer"></div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search&nbsp;&nbsp;/" autocomplete="off"
+      aria-label="Search documentation" aria-expanded="false" aria-controls="results">
+    <div id="results" role="listbox" aria-label="Search results"></div>
+  </div>
+  <a class="ghlink" href="tables.html">Lookup tables</a>
+  <a class="ghlink" href="https://github.com/stixrude/HeFESToRepository">GitHub &#8599;</a>
+</header>
+<div class="layout">
+  <nav class="side"><div class="grp">HeFESTo</div><a href="index.html">HeFESTo</a><a href="install.html">Install</a><a href="run.html">Run</a><a href="theory.html" class="active">Theory</a><div class="grp">Tables</div><a href="tables.html">Lookup tables</a><a href="figures.html">Figures</a><a href="parameter-sets.html">Parameter sets</a><div class="grp">About</div><a href="history.html">History</a><a href="citation.html">Citation and license</a></nav>
+  <main>
+    <h1>Theory</h1>
+    <p class="lede">One free energy for every property</p>
+    <p>For each end-member the Helmholtz free energy is the sum of a cold part, which is
+elasticity, and a thermal part, which is the vibration of the atoms about their sites, with
+additional terms where a phase needs them: electronic, Landau, order-disorder and spin
+contributions.</p>
+<p>$$
+F(V,T) = F_{\text{cold}}(V) + F_{\text{th}}(V,T) - F_{\text{th}}(V,T_0) + F_{\text{extra}}(V,T)
+$$</p>
+<p>The cold part is an expansion in Eulerian finite strain to third order, the Birch-Murnaghan
+form; the thermal part is Debye, with the Debye temperature depending on volume through the
+Grüneisen parameter and its own volume dependence <em>q</em>. The shear modulus is expanded in the
+same strain to the same order. Every property is a derivative of <em>F</em>: pressure, bulk
+modulus, thermal expansivity, heat capacity and the velocities come out of one function and
+cannot contradict one another.</p>
+<p>Solutions carry the configurational entropy of mixing over crystallographic sites and an
+asymmetric excess energy with one size parameter per end-member. The compositions of the
+solutions are unknowns: HeFESTo finds, at each pressure and temperature, which phases are
+present, how much of each, and the composition of each, by minimizing the Gibbs free energy
+under mass balance. Phase boundaries in a multicomponent system are therefore loops of
+finite width, and partition coefficients are results, not inputs.</p>
+<p>Iron is treated with its two valence states as distinct components and with the high-spin
+to low-spin crossover of Fe²⁺ and Fe³⁺ as a contribution to the free energy whose
+populations are solved for.</p>
+<p>The complete formalism, and the data the parameters are fitted to, are in the four papers:
+Stixrude and Lithgow-Bertelloni (2005, <em>GJI</em>) for the physical properties, (2011, <em>GJI</em>)
+for the phase equilibria, (2022, <em>GJI</em>) for thermal expansivity, heat capacity and bulk
+modulus including the metamorphic contributions, and (2024, <em>GJI</em>) for iron. The
+parameters live in the <a href="parameter-sets.html">parameter files</a>, not in the code. Full
+references are on the <a href="citation.html">citation page</a>.</p>
+    <div class="pager"><a href="run.html"><span class="lbl">Previous</span>Run</a><a class="nxt" href="tables.html"><span class="lbl">Next</span>Lookup tables</a></div>
+  </main>
+  <aside class="toc"><div class="t">On this page</div></aside>
+</div>
+<footer class="foot">
+  <div class="cols">
+    <div>
+      <h4>Code and data</h4>
+      <ul>
+        <li><a href="https://github.com/stixrude/HeFESToRepository">Source repository</a></li>
+        <li><a href="https://github.com/stixrude/HeFESTo_Parameters_010123">Parameter set 010123</a></li>
+        <li><a href="https://github.com/stixrude">All parameter sets</a></li>
+        <li><a href="tables.html">Lookup tables</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Authors</h4>
+      <ul>
+        <li><a href="https://sites.epss.ucla.edu/stixrude/">Stixrude Group, UCLA</a></li>
+        <li><a href="https://sites.epss.ucla.edu/lithgow-bertelloni/">Lithgow-Bertelloni Group, UCLA</a></li>
+        <li><a href="https://epss.ucla.edu/">EPSS, UCLA</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="run.html">Run</a></li>
+        <li><a href="citation.html">Citation and license</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:lstixrude@epss.ucla.edu">lstixrude@epss.ucla.edu</a></li>
+        <li><a href="mailto:clb@epss.ucla.edu">clb@epss.ucla.edu</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="credit">
+    <strong>HeFESTo</strong> &mdash; Helmholtz Free Energy Self-consistent Thermodynamics.
+    Developed by Lars Stixrude and Carolina Lithgow-Bertelloni (2005&ndash;), Department of
+    Earth, Planetary and Space Sciences, University of California, Los Angeles.<br>
+    Please cite Stixrude &amp; Lithgow-Bertelloni 2005, 2011, 2022 and 2024, plus the paper
+    specifying the parameter set used. See <a href="citation.html">Citation and license</a>.
+  </div>
+</footer>
+<script src="search-index.js"></script>
+<script src="search.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[
+    {left:'$$',right:'$$',display:true},
+    {left:'$',right:'$',display:false}],throwOnError:false})"></script>
+</body>
+</html>
