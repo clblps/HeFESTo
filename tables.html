@@ -25,7 +25,7 @@
 <div class="layout">
   <nav class="side"><div class="grp">HeFESTo</div><a href="index.html">HeFESTo</a><a href="install.html">Install</a><a href="run.html">Run</a><a href="plotting.html">Plotting</a><a href="compositions.html">Bulk composition</a><a href="workshop.html">Workshop</a><div class="grp">Parameter sets</div><a href="parameter-sets.html">Parameter sets</a><div class="grp">Lookup tables</div><a href="tables.html" class="active">Lookup tables</a><a href="figures.html">Figures</a><div class="grp">About</div><a href="history.html">History</a><a href="citation.html">Citation and license</a></nav>
   <main>
-    <p class="building">This website is being built. Please do not use it for the time being.</p>
+    <p class="building">The lookup tables are being built. Please do not use them for the time being.</p>
     <h1>Lookup tables</h1>
     <p class="lede">HeFESTo's output on a fine grid, along the basalt-harzburgite join</p>
     <p>Planetary mantles are multi-mineralic and multi-lithological. The stable assemblage at each
@@ -33,8 +33,43 @@ pressure and temperature sets the seismic signal and the dynamical state togethe
 changes as a planet cools. No scaling from velocity to density, constant or depth-dependent,
 represents that, and neither do effective properties that smooth the transitions away. The
 tables are HeFESTo's output on a grid fine enough to keep them.</p>
-<h2 id="what-the-tables-are">What the tables are</h2>
-<p>Three compositions along the basalt-harzburgite join: basalt, depleted MORB mantle, and
+<h2 id="download">Download</h2>
+<p>These tables are placeholders for the tables to come.</p>
+<table>
+<thead>
+<tr>
+<th>Composition</th>
+<th>Parameter set</th>
+<th>Pressure and temperature</th>
+<th>Download</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basalt</td>
+<td>251010</td>
+<td>0 to 140 GPa every 0.1 GPa, 300 to 4300 K every 50 K</td>
+<td><a href="downloads/HeFESTo-251010-basalt.zip">HeFESTo-251010-basalt.zip</a> (4.5 MB)</td>
+</tr>
+<tr>
+<td>Pyrolite</td>
+<td>251010</td>
+<td>0 to 140 GPa every 0.1 GPa, 300 to 4300 K every 50 K</td>
+<td><a href="downloads/HeFESTo-251010-pyrolite.zip">HeFESTo-251010-pyrolite.zip</a> (4.5 MB)</td>
+</tr>
+<tr>
+<td>Harzburgite</td>
+<td>251010</td>
+<td>0 to 140 GPa every 0.1 GPa, 300 to 4300 K every 50 K</td>
+<td><a href="downloads/HeFESTo-251010-harzburgite.zip">HeFESTo-251010-harzburgite.zip</a> (4.5 MB)</td>
+</tr>
+</tbody>
+</table>
+<p>Each download holds one text file with a header line naming the columns and one row per
+pressure and temperature, 113,481 rows. Parameter set 251010 is that of Stixrude and
+Lithgow-Bertelloni (2011, <em>GJI</em>); see <a href="parameter-sets.html">Parameter sets</a>.</p>
+<h2 id="the-tables-to-come">The tables to come</h2>
+<p>The tables in preparation cover three compositions along the basalt-harzburgite join: basalt, depleted MORB mantle, and
 harzburgite; the mechanical mixture of basalt and harzburgite at basalt fraction
 <em>f</em> = 0.1804, which reproduces depleted MORB mantle; and the equilibrium assemblage of the
 same bulk composition. Mixtures for <em>f</em> from 0 to 1 in steps of 0.1 are the supplement.</p>
@@ -44,7 +79,7 @@ and entropy, every 0.01 GPa and 1 K over the mantle, and along adiabats from 100
 velocities are separated into the isomorphic part, the response of a fixed assemblage, and
 the metamorphic part, the response of the assemblage itself. A seismic wave sees only the
 first; a sinking slab sees both.</p>
-<p>All tables use parameter set 010123 (Stixrude and Lithgow-Bertelloni, 2024, <em>GJI</em>).</p>
+<p>They use parameter set 010123 (Stixrude and Lithgow-Bertelloni, 2024, <em>GJI</em>).</p>
 <h2 id="mechanical-mixture-or-equilibrium-assemblage">Mechanical mixture or equilibrium assemblage</h2>
 <p>Chemical diffusion in the mantle is slow, so basalt stirred into harzburgite for billions
 of years keeps its own assemblage. The mechanical mixture is the right description for most
@@ -55,22 +90,14 @@ temperature, fluids or melt make kinetics fast. The two differ where it matters 
 silica and the aluminous phases of basalt survive in the mixture and are consumed in the
 equilibrium assemblage, and the discontinuities of the mixture are sharper.</p>
 <p>The two are shown side by side on the <a href="figures.html">Figures</a> page.</p>
-<h2 id="format">Format</h2>
+<h2 id="format-of-the-tables-to-come">Format of the tables to come</h2>
 <p>Plain text with a header line naming the columns, in the order of <code>fort.56</code>, with the phase
 proportions in a companion file in the order of <code>fort.66</code>. Read them by column name, not by
 position.</p>
-<h2 id="where-they-are">Where they are</h2>
-<p>Preliminary tables can be downloaded now:
-<a href="https://github.com/clblps/HeFESTo/releases/download/preliminary-adiabats/HeFESTo-adiabats-preliminary.zip">HeFESTo-adiabats-preliminary.zip</a>
-(17 MB). They are adiabats for basalt, depleted MORB mantle and harzburgite from 1000 K to
-2000 K in steps of 50 K, computed in September 2025 with parameter set 010123, from 0 to
-140 GPa every 0.1 GPa. Each adiabat is a folder <code>&lt;composition&gt;/T&lt;temperature&gt;</code>, named for
-its temperature at zero pressure, holding <code>fort.56</code> (the physical properties) and <code>fort.66</code>
-(the phase proportions); <a href="run.html">Run</a> describes the columns and <a href="plotting.html">Plotting</a> draws
-them. These tables are preliminary and will be replaced by the first release.</p>
+<h2 id="when-they-will-be-available">When they will be available</h2>
 <p>The first release, with parameter set 010123, is being computed with the current code. The
-tables are deposited on Zenodo, one record and DOI per release, and linked from this page as
-each is finished. The paper describing them is Lithgow-Bertelloni and Stixrude,
+tables will be deposited on Zenodo, one record and DOI per release, and linked from this page
+as each is finished. The paper describing them is Lithgow-Bertelloni and Stixrude,
 <em>Thermodynamic Lookup Tables for Planetary Studies</em>, <em>GJI</em>, in preparation. Until then,
 write to <a href="mailto:lstixrude@epss.ucla.edu">lstixrude@epss.ucla.edu</a> or
 <a href="mailto:clb@epss.ucla.edu">clb@epss.ucla.edu</a>.</p>
@@ -81,7 +108,7 @@ the relations between them across a transition. The entropy method of Dannberg e
 the latent heat without an explicit term; the pressure-entropy tables are made for it.</p>
     <div class="pager"><a href="parameter-sets.html"><span class="lbl">Previous</span>Parameter sets</a><a class="nxt" href="figures.html"><span class="lbl">Next</span>Figures</a></div>
   </main>
-  <aside class="toc"><div class="t">On this page</div><a href="#what-the-tables-are" class="lvl2">What the tables are</a><a href="#mechanical-mixture-or-equilibrium-assemblage" class="lvl2">Mechanical mixture or equilibrium assemblage</a><a href="#format" class="lvl2">Format</a><a href="#where-they-are" class="lvl2">Where they are</a><a href="#using-them-in-a-convection-code" class="lvl2">Using them in a convection code</a></aside>
+  <aside class="toc"><div class="t">On this page</div><a href="#download" class="lvl2">Download</a><a href="#the-tables-to-come" class="lvl2">The tables to come</a><a href="#mechanical-mixture-or-equilibrium-assemblage" class="lvl2">Mechanical mixture or equilibrium assemblage</a><a href="#format-of-the-tables-to-come" class="lvl2">Format of the tables to come</a><a href="#when-they-will-be-available" class="lvl2">When they will be available</a><a href="#using-them-in-a-convection-code" class="lvl2">Using them in a convection code</a></aside>
 </div>
 <footer class="foot">
   <div class="cols">

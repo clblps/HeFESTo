@@ -473,7 +473,7 @@ SHELL = """<!doctype html>
 <div class="layout">
   <nav class="side">{nav}</nav>
   <main>
-    <p class="building">This website is being built. Please do not use it for the time being.</p>
+    <p class="building">{notice}</p>
     <h1>{title}</h1>
     {lede}
     {body}
@@ -791,6 +791,8 @@ def build():
         out = SHELL.format(
             title=d["title"], desc=d["desc"].replace('"', "&quot;"),
             nav="".join(nav), body=d["html"], toc=toc, pager=pager, lede=lede,
+            notice=("The lookup tables are being built. Please do not use them for the time being."
+                    if page == "tables" else "This website is being built and is subject to change."),
         )
         with open(os.path.join(OUT, href_to_file("/" + page)), "w") as f:
             f.write(out)
@@ -818,7 +820,7 @@ def build():
     # figures and logos live in the output folder; say so if a page names one that is not there
     for page in live:
         with open(os.path.join(OUT, href_to_file("/" + page))) as f:
-            for ref in sorted(set(re.findall(r'(?:src|href)="((?:images|logo)/[^"]+)"', f.read()))):
+            for ref in sorted(set(re.findall(r'(?:src|href)="((?:images|logo|downloads)/[^"]+)"', f.read()))):
                 if not os.path.exists(os.path.join(OUT, ref)):
                     print(f"  MISSING {ref}, named in {page}")
 
