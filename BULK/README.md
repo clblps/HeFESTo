@@ -18,3 +18,5 @@ component block of `control` (copy these lines over lines 4 to 11 of `control`);
 with Fe2+ and Fe3+ on separate lines; the number of cations per 12 oxygens (give another
 number after the file name to change it); and the weight percent of the oxides after the
 minor ones are added to the major ones.
+
+The same, with the example worked through: https://clblps.github.io/HeFESTo/compositions.html

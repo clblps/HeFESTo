@@ -3,7 +3,7 @@
 hefesto_plotting.py: plot HeFESTo runs.
 
   python3 hefesto_plotting.py dmm/T1600              the run in the folder dmm/T1600
-  python3 hefesto_plotting.py dmm/T1600 bas/T1650    several runs, one after the other
+  python3 hefesto_plotting.py dmm/T1600 bas/T1650    several runs, and a comparison
 
 Each folder must hold the HeFESTo output files fort.56 (physical properties) and fort.66
 (phase proportions). Two figures per run open in windows and are also saved in the folder
@@ -12,8 +12,12 @@ you are in:
   <name>_phase_stack.png   phase proportions against depth, with the S-wave velocity
   <name>_rho_Vs_Vp.png     P-wave velocity, S-wave velocity and density against depth
 
-<name> is made of the last two folder names of the run: dmm_T1600 for dmm/T1600. Close
-the windows to finish. Where no window can be opened (Ubuntu under Multipass, a remote
+<name> is made of the last two folder names of the run: dmm_T1600 for dmm/T1600. With
+more than one run, a third figure draws them together, one colour per run:
+
+  <name>_vs_<name>_rho_Vs_Vp.png
+
+Close the windows to finish. Where no window can be opened (Ubuntu under Multipass, a remote
 computer), the figures are saved all the same. Needs numpy and matplotlib.
 """
 import os
@@ -115,11 +119,30 @@ def plot_properties(prop, title, out):
     print("saved", out)
 
 
+def plot_comparison(runs, out):
+    """The runs drawn together, one colour per run. runs is a list of (title, prop)."""
+    colours = ["black", "firebrick", "royalblue", "forestgreen", "darkorange", "mediumpurple"]
+    fig, axes = plt.subplots(3, 1, figsize=(11, 10), sharex=True)
+    for ax, key, label in zip(axes, ("VP", "VS", "rho"),
+                              ("$V_P$ (km/s)", "$V_S$ (km/s)", "Density (g/cm$^3$)")):
+        for i, (title, prop) in enumerate(runs):
+            ax.plot(prop["depth"], prop[key], color=colours[i % len(colours)], label=title)
+        ax.set_ylabel(label)
+    axes[0].legend(frameon=False)
+    axes[-1].set_xlabel("Depth (km)")
+    axes[-1].set_xlim(min(p["depth"].min() for _, p in runs),
+                      max(p["depth"].max() for _, p in runs))
+    fig.tight_layout()
+    fig.savefig(out)
+    print("saved", out)
+
+
 if __name__ == "__main__":
     folders = sys.argv[1:]
     if not folders:
         print(__doc__)
         sys.exit(1)
+    runs = []
     for folder in folders:
         for f in ("fort.56", "fort.66"):
             if not os.path.exists(os.path.join(folder, f)):
@@ -130,6 +153,9 @@ if __name__ == "__main__":
         depth, phases = read_fort66(os.path.join(folder, "fort.66"))
         plot_phases(depth, phases, prop, title, name + "_phase_stack.png")
         plot_properties(prop, title, name + "_rho_Vs_Vp.png")
+        runs.append((title, prop))
+    if len(runs) > 1:
+        plot_comparison(runs, "_vs_".join(t.replace("/", "_") for t, _ in runs) + "_rho_Vs_Vp.png")
     no_window = getattr(matplotlib.rcsetup, "non_interactive_bk",
                         ["agg", "cairo", "pdf", "pgf", "ps", "svg", "template"])
     if plt.get_backend().lower() in [b.lower() for b in no_window]:

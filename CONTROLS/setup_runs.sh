@@ -7,8 +7,8 @@
 #   RUNS/bas/T1650/control   basalt, 1650 K
 #   RUNS/htz/T1650/control   harzburgite, 1650 K
 #
-# Usage:  bash ~/HeFESTo/WORKSHOP/setup_runs.sh            makes ~/HeFESTo/RUNS
-#         bash ~/HeFESTo/WORKSHOP/setup_runs.sh <folder>   makes <folder> instead
+# Usage:  bash ~/HeFESTo/CONTROLS/setup_runs.sh            makes ~/HeFESTo/RUNS
+#         bash ~/HeFESTo/CONTROLS/setup_runs.sh <folder>   makes <folder> instead
 #
 # Files already there are never overwritten, so it is safe to run again.
 # Line 13 of each control file (the parameter folder) still has to be set.

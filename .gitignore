@@ -1,8 +1,5 @@
-*.o
-SRC/main
-WEBSITE/site/
-.DS_Store
 __pycache__/
+.DS_Store
+*.o
 RUNS/
-RUNS/
-RUNS/
+SRC/main
