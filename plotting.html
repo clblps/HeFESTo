@@ -28,19 +28,31 @@
     <p class="building">This website is being built. Please do not use it for the time being.</p>
     <h1>Plotting</h1>
     <p class="lede">Plotting the phase proportions and the physical properties of a run</p>
-    <p><code>hefesto_plotting.py</code>, in the runs folder, draws two figures of a run against depth: the
+    <p><code>hefesto_plotting.py</code>, in the <code>PLOTTING</code> folder of the code, draws two figures of a run against depth: the
 phase proportions with <em>V</em><sub>S</sub>, and <em>V</em><sub>P</sub>, <em>V</em><sub>S</sub> and density. It needs
 numpy and matplotlib: <code>sudo apt install -y python3-numpy
 python3-matplotlib</code> on Ubuntu and WSL; on a Mac <code>python3 -m venv ~/plotenv</code> then
 <code>~/plotenv/bin/pip install numpy matplotlib</code>, and run the script with
 <code>~/plotenv/bin/python</code>.</p>
 <p><div class="codeblock"><pre><code class="language-bash">cd ~/HeFESTo/RUNS
-python3 hefesto_plotting.py dmm/T1600
+python3 ~/HeFESTo/PLOTTING/hefesto_plotting.py dmm/T1600
 </code></pre></div></p>
 <p>reads <code>fort.56</code> and <code>fort.66</code> in the folder <code>dmm/T1600</code> and writes
 <code>dmm_T1600_phase_stack.png</code> and <code>dmm_T1600_rho_Vs_Vp.png</code> into <code>~/HeFESTo/RUNS</code>. Any folder
-that holds a run can be given, and several at once. No plot window opens; to see the
-figures, type <code>open .</code> on a Mac or <code>explorer.exe .</code> under Windows.</p>
+that holds a run can be given, and several at once. The two figures open in windows; close
+them to finish. They are saved as well: to see the files, type <code>open .</code> on a Mac or
+<code>explorer.exe .</code> under Windows. Where no window can be opened, as in Ubuntu under
+Multipass, the figures are saved all the same.</p>
+<p>This is what the two figures look like, for the run <code>dmm/T1650</code> (depleted MORB mantle,
+1650 K) of the <a href="run.html">Run</a> page:</p>
+<figure class="frame">
+<p><img src="images/diagnostics/plot-phase-stack.png" alt="Phase proportions and S-wave velocity against depth for dmm/T1650" /></p>
+<figcaption>dmm_T1650_phase_stack.png: phase proportions against depth, with V_S (black line, right-hand axis).</figcaption>
+</figure>
+<figure class="frame">
+<p><img src="images/diagnostics/plot-rho-Vs-Vp.png" alt="P-wave velocity, S-wave velocity and density against depth for dmm/T1650" /></p>
+<figcaption>dmm_T1650_rho_Vs_Vp.png: V_P, V_S and density against depth.</figcaption>
+</figure>
 <p>On an Intel Mac running Ubuntu under Multipass, copy a figure to the Mac's Desktop by typing
 this in Terminal, not in Ubuntu:</p>
 <p><div class="codeblock"><pre><code class="language-bash">multipass transfer hefesto:/home/ubuntu/HeFESTo/RUNS/dmm_T1600_phase_stack.png ~/Desktop

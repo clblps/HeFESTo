@@ -35,8 +35,7 @@ calculation.</p>
 <p><div class="codeblock"><pre><code class="language-bash">bash ~/HeFESTo/WORKSHOP/setup_runs.sh
 sed -i.bak "13s|.*|$HOME/HeFESTo/PAR/inv010123|" ~/HeFESTo/RUNS/*/T*/control
 </code></pre></div></p>
-<p>The first line makes a folder called <code>RUNS</code> inside <code>HeFESTo</code>. It holds the plotting script
-and one folder for each calculation, named for its composition and temperature
+<p>The first line makes a folder called <code>RUNS</code> inside <code>HeFESTo</code>. It holds one folder for each calculation, named for its composition and temperature
 (<code>dmm/T1600</code> is depleted mantle at 1600 K), with an input file called <code>control</code> in each.
 The <code>sed</code> line writes the location of the parameter files into every input file.</p>
 <p>Line 13 of <code>control</code> (in general line 4 + c + 1, with c the number of components on
