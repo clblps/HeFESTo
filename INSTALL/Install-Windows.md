@@ -35,7 +35,7 @@ sudo apt install -y libnlopt-dev liblapack-dev libblas-dev
 
 The first line switches downloads to https, which university networks are more likely to allow.
 
-5. Download the code and the parameter files. They go into your home folder, in a folder named `HeFESTo`: the code is in `HeFESTo/SRC` and the parameter files in `HeFESTo/PAR`.
+5. Download HeFESTo. One command puts everything you need into a folder named `HeFESTo` in your home folder: the code (`SRC`), the parameter sets (`PAR`), the benchmark (`BENCHMARK`), the workshop input files (`WORKSHOP`), the plotting script (`PLOTTING`) and the tool for bulk compositions (`BULK`).
 
 ```
 cd ~
@@ -58,7 +58,7 @@ bash ~/HeFESTo/WORKSHOP/setup_runs.sh
 sed -i "13s|.*|$HOME/HeFESTo/PAR/inv010123|" ~/HeFESTo/RUNS/*/T*/control
 ```
 
-The first line makes a folder called `RUNS` inside `HeFESTo`. It holds the plotting script and one folder for each calculation, named for its composition and temperature (`dmm/T1600` is depleted mantle at 1600 K), with an input file called `control` in each. The `sed` line writes the location of the parameter files into every input file.
+The first line makes a folder called `RUNS` inside `HeFESTo`. It holds one folder for each calculation, named for its composition and temperature (`dmm/T1600` is depleted mantle at 1600 K), with an input file called `control` in each. The `sed` line writes the location of the parameter files into every input file.
 
 8. Run the test calculation.
 

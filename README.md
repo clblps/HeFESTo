@@ -8,9 +8,9 @@ HeFESTo by L. Stixrude and C. Lithgow-Bertelloni, 2005-
 | `PAR` | The parameter sets, one folder each: `inv010123` (Stixrude & Lithgow-Bertelloni, 2024), `inv010121` (Stixrude & Lithgow-Bertelloni, 2022), `inv310516` (Bao et al., 2022), `inv270914` (Wei et al., 2020) and `inv251010` (Stixrude & Lithgow-Bertelloni, 2011). |
 | `BENCHMARK` | A short test calculation, with its input file `control` and the output it should give, for checking a new installation. |
 | `INSTALL` | Step-by-step installation guides for Mac, Windows and Linux, and a short version for experienced users. |
-| `WORKSHOP` | Notes on the input file and the output files (`Notes.md`); ready-made input files for depleted mantle, basalt and harzburgite; `setup_runs.sh`, which lays out a folder of runs; and `hefesto_plotting.py`, which plots the phase proportions and the physical properties of a run. Start with `WORKSHOP/README.md`. |
+| `WORKSHOP` | Notes on the input file and the output files (`Notes.md`); ready-made input files for depleted mantle, basalt and harzburgite; and `setup_runs.sh`, which lays out a folder of runs. Start with `WORKSHOP/README.md`. |
+| `PLOTTING` | `hefesto_plotting.py`, which plots the phase proportions and the physical properties of a run, and how to use it. |
 | `BULK` | `bulk.py`, which converts a composition in weight percent oxides into the molar amounts the input file takes. |
-| `WEBSITE` | The pages of the HeFESTo website: installing and running the code, the theory, the lookup tables, example figures, the parameter sets, the history of the code, and how to cite it. |
 
 To get the code, the parameter sets and everything else in one folder named `HeFESTo`:
 

@@ -66,7 +66,7 @@ Your home folder is `/Users/<username>` on a Mac, `/home/<username>` on Linux an
 
 ## Set up the runs folder
 
-The code carries the workshop control files and the plotting script in its `WORKSHOP` folder. One command lays them out, and the `sed` line writes your parameter folder into every control file:
+The code carries the workshop control files in its `WORKSHOP` folder. One command lays them out, and the `sed` line writes your parameter folder into every control file:
 
 ```
 bash ~/HeFESTo/WORKSHOP/setup_runs.sh
@@ -77,7 +77,6 @@ To put the runs elsewhere, give the folder to the script (`bash .../setup_runs.s
 
 ```
 ~/HeFESTo/RUNS
-├── hefesto_plotting.py
 ├── dmm/
 │   ├── T1600/control     the benchmark; the test calculation of the guides
 │   └── T1650/control
@@ -104,10 +103,10 @@ For a new calculation, copy a folder under a new name and edit its `control`: `c
 
 ```
 cd ~/HeFESTo/RUNS
-python3 hefesto_plotting.py dmm/T1650
+python3 ~/HeFESTo/PLOTTING/hefesto_plotting.py dmm/T1650
 ```
 
-This writes `dmm_T1650_phase_stack.png` and `dmm_T1650_rho_Vs_Vp.png` in `~/HeFESTo/RUNS`. Any folder that holds a run can be given, and several at once.
+This shows the two figures in windows and saves them as `dmm_T1650_phase_stack.png` and `dmm_T1650_rho_Vs_Vp.png` in `~/HeFESTo/RUNS`. Any folder that holds a run can be given, and several at once.
 
 The script needs numpy and matplotlib.
 

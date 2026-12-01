@@ -6,19 +6,20 @@ hefesto_plotting.py: plot HeFESTo runs.
   python3 hefesto_plotting.py dmm/T1600 bas/T1650    several runs, one after the other
 
 Each folder must hold the HeFESTo output files fort.56 (physical properties) and fort.66
-(phase proportions). Two figures per run are saved in the folder you are in:
+(phase proportions). Two figures per run open in windows and are also saved in the folder
+you are in:
 
   <name>_phase_stack.png   phase proportions against depth, with the S-wave velocity
   <name>_rho_Vs_Vp.png     P-wave velocity, S-wave velocity and density against depth
 
-<name> is made of the last two folder names of the run: dmm_T1600 for dmm/T1600.
-Needs numpy and matplotlib.
+<name> is made of the last two folder names of the run: dmm_T1600 for dmm/T1600. Close
+the windows to finish. Where no window can be opened (Ubuntu under Multipass, a remote
+computer), the figures are saved all the same. Needs numpy and matplotlib.
 """
 import os
 import sys
 import numpy as np
 import matplotlib
-matplotlib.use("Agg")                      # write files; no window needed
 import matplotlib.pyplot as plt
 
 # Stacking order from the bottom of the figure, and one colour per mineral family.
@@ -129,4 +130,10 @@ if __name__ == "__main__":
         depth, phases = read_fort66(os.path.join(folder, "fort.66"))
         plot_phases(depth, phases, prop, title, name + "_phase_stack.png")
         plot_properties(prop, title, name + "_rho_Vs_Vp.png")
-        plt.close("all")
+    no_window = getattr(matplotlib.rcsetup, "non_interactive_bk",
+                        ["agg", "cairo", "pdf", "pgf", "ps", "svg", "template"])
+    if plt.get_backend().lower() in [b.lower() for b in no_window]:
+        print("No window can be opened here; the figures are in the files listed above.")
+    else:
+        print("The figures are also in the files listed above. Close the windows to finish.")
+        plt.show()

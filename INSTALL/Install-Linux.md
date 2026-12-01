@@ -18,4 +18,4 @@ Arch:
 sudo pacman -S gcc-fortran make git nlopt lapack blas
 ```
 
-If you are at home in a terminal, Experienced-users.md, in this folder, is the short version, with the folder layout that the exercises and the plotting script expect.
+If you are at home in a terminal, Experienced-users.md, in this folder, is the short version, with the folder layout that the exercises expect.

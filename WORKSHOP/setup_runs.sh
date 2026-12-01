@@ -1,8 +1,7 @@
 #!/bin/bash
 # Makes the folder where HeFESTo calculations are run, with one folder per
-# calculation, each holding an input file named control, and the plotting script:
+# calculation, each holding an input file named control:
 #
-#   RUNS/hefesto_plotting.py
 #   RUNS/dmm/T1600/control   depleted mantle, the benchmark (BENCHMARK/control)
 #   RUNS/dmm/T1650/control   depleted mantle, 1650 K
 #   RUNS/bas/T1650/control   basalt, 1650 K
@@ -26,4 +25,3 @@ put "$here/../BENCHMARK/control"    "$runs/dmm/T1600/control"
 put "$here/hart04_ferric_dmm.txt"   "$runs/dmm/T1650/control"
 put "$here/hart04_ferric_bas.txt"   "$runs/bas/T1650/control"
 put "$here/hart04_ferric_htz.txt"   "$runs/htz/T1650/control"
-put "$here/hefesto_plotting.py"     "$runs/hefesto_plotting.py"
