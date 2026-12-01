@@ -23,7 +23,7 @@
   <a class="ghlink" href="https://github.com/stixrude/HeFESToRepository">GitHub &#8599;</a>
 </header>
 <div class="layout">
-  <nav class="side"><div class="grp">HeFESTo</div><a href="index.html" class="active">HeFESTo</a><a href="install.html">Install</a><a href="run.html">Run</a><a href="compositions.html">Your own compositions</a><a href="plotting.html">Plotting</a><a href="theory.html">Theory</a><div class="grp">Lookup tables</div><a href="tables.html">Lookup tables</a><a href="figures.html">Figures</a><div class="grp">Parameter sets</div><a href="parameter-sets.html">Parameter sets</a><div class="grp">About</div><a href="history.html">History</a><a href="citation.html">Citation and license</a></nav>
+  <nav class="side"><div class="grp">HeFESTo</div><a href="index.html" class="active">HeFESTo</a><a href="install.html">Install</a><a href="run.html">Run</a><a href="plotting.html">Plotting</a><a href="compositions.html">Bulk composition</a><div class="grp">Lookup tables</div><a href="tables.html">Lookup tables</a><a href="figures.html">Figures</a><div class="grp">Parameter sets</div><a href="parameter-sets.html">Parameter sets</a><div class="grp">About</div><a href="history.html">History</a><a href="citation.html">Citation and license</a></nav>
   <main>
     <p class="building">This website is being built. Please do not use it for the time being.</p>
     <h1>HeFESTo</h1>
@@ -74,7 +74,36 @@ expansivity, bulk and shear moduli, and P- and S-wave velocities. The Voigt and 
 bounds, and the Hill average of the moduli and velocities of the assemblage are computed.
 The theory upon which the code is based has been described and illustrated with
 applications in Stixrude and Lithgow-Bertelloni (2005a, 2005b, 2011, 2012, 2022, 2024) and
-Xu et al. (2008); see <a href="theory.html">Theory</a> and <a href="citation.html">Citation</a>.</p>
+Xu et al. (2008); see <a href="citation.html">Citation</a>.</p>
+<h3 id="the-free-energy">The free energy</h3>
+<p>For each end-member the Helmholtz free energy is the sum of a cold part, which is
+elasticity, and a thermal part, which is the vibration of the atoms about their sites, with
+additional terms where a phase needs them: electronic, Landau, order-disorder and spin
+contributions.</p>
+<p>$$
+F(V,T) = F_{\text{cold}}(V) + F_{\text{th}}(V,T) - F_{\text{th}}(V,T_0) + F_{\text{extra}}(V,T)
+$$</p>
+<p>The cold part is an expansion in Eulerian finite strain to third order, the Birch-Murnaghan
+form; the thermal part is Debye, with the Debye temperature depending on volume through the
+Grüneisen parameter and its own volume dependence <em>q</em>. The shear modulus is expanded in the
+same strain to the same order. Every property is a derivative of <em>F</em>: pressure, bulk
+modulus, thermal expansivity, heat capacity and the velocities come out of one function and
+cannot contradict one another.</p>
+<p>Solutions carry the configurational entropy of mixing over crystallographic sites and an
+asymmetric excess energy with one size parameter per end-member. The compositions of the
+solutions are unknowns: HeFESTo finds, at each pressure and temperature, which phases are
+present, how much of each, and the composition of each, by minimizing the Gibbs free energy
+under mass balance. Phase boundaries in a multicomponent system are therefore loops of
+finite width, and partition coefficients are results, not inputs.</p>
+<p>Iron is treated with its two valence states as distinct components and with the high-spin
+to low-spin crossover of Fe²⁺ and Fe³⁺ as a contribution to the free energy whose
+populations are solved for.</p>
+<p>The complete formalism, and the data the parameters are fitted to, are in the four papers:
+Stixrude and Lithgow-Bertelloni (2005, <em>GJI</em>) for the physical properties, (2011, <em>GJI</em>)
+for the phase equilibria, (2022, <em>GJI</em>) for thermal expansivity, heat capacity and bulk
+modulus including the metamorphic contributions, and (2024, <em>GJI</em>) for iron. The
+parameters live in the <a href="parameter-sets.html">parameter files</a>, not in the code. Full
+references are on the <a href="citation.html">citation page</a>.</p>
 <h2 id="significance-for-the-geosciences-community">Significance for the geosciences community</h2>
 <p>Two primary uses of this code would be: 1) As a component of a fully compressible
 convection code. The code can compute on an arbitrary pressure-temperature-composition
@@ -121,7 +150,7 @@ phases, potassium and titanium, and melting are being added.</p>
 </ul>
     <div class="pager"><span></span><a class="nxt" href="install.html"><span class="lbl">Next</span>Install</a></div>
   </main>
-  <aside class="toc"><div class="t">On this page</div><a href="#motivation" class="lvl2">Motivation</a><a href="#theory-and-capability" class="lvl2">Theory and capability</a><a href="#significance-for-the-geosciences-community" class="lvl2">Significance for the geosciences community</a><a href="#benchmarks" class="lvl2">Benchmarks</a><a href="#get-it" class="lvl2">Get it</a><a href="#authors" class="lvl2">Authors</a></aside>
+  <aside class="toc"><div class="t">On this page</div><a href="#motivation" class="lvl2">Motivation</a><a href="#theory-and-capability" class="lvl2">Theory and capability</a><a href="#the-free-energy" class="lvl3">The free energy</a><a href="#significance-for-the-geosciences-community" class="lvl2">Significance for the geosciences community</a><a href="#benchmarks" class="lvl2">Benchmarks</a><a href="#get-it" class="lvl2">Get it</a><a href="#authors" class="lvl2">Authors</a></aside>
 </div>
 <footer class="foot">
   <div class="cols">
