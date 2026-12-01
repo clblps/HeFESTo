@@ -23,7 +23,7 @@
   <a class="ghlink" href="https://github.com/stixrude/HeFESToRepository">GitHub &#8599;</a>
 </header>
 <div class="layout">
-  <nav class="side"><div class="grp">HeFESTo</div><a href="index.html">HeFESTo</a><a href="install.html">Install</a><a href="run.html">Run</a><a href="plotting.html">Plotting</a><a href="compositions.html">Bulk composition</a><div class="grp">Lookup tables</div><a href="tables.html" class="active">Lookup tables</a><a href="figures.html">Figures</a><div class="grp">Parameter sets</div><a href="parameter-sets.html">Parameter sets</a><div class="grp">About</div><a href="history.html">History</a><a href="citation.html">Citation and license</a></nav>
+  <nav class="side"><div class="grp">HeFESTo</div><a href="index.html">HeFESTo</a><a href="install.html">Install</a><a href="run.html">Run</a><a href="plotting.html">Plotting</a><a href="compositions.html">Bulk composition</a><div class="grp">Parameter sets</div><a href="parameter-sets.html">Parameter sets</a><div class="grp">Lookup tables</div><a href="tables.html" class="active">Lookup tables</a><a href="figures.html">Figures</a><div class="grp">About</div><a href="history.html">History</a><a href="citation.html">Citation and license</a></nav>
   <main>
     <p class="building">This website is being built. Please do not use it for the time being.</p>
     <h1>Lookup tables</h1>
@@ -60,6 +60,14 @@ equilibrium assemblage, and the discontinuities of the mixture are sharper.</p>
 proportions in a companion file in the order of <code>fort.66</code>. Read them by column name, not by
 position.</p>
 <h2 id="where-they-are">Where they are</h2>
+<p>Preliminary tables can be downloaded now:
+<a href="https://github.com/clblps/HeFESTo/releases/download/preliminary-adiabats/HeFESTo-adiabats-preliminary.zip">HeFESTo-adiabats-preliminary.zip</a>
+(17 MB). They are adiabats for basalt, depleted MORB mantle and harzburgite from 1000 K to
+2000 K in steps of 50 K, computed in September 2025 with parameter set 010123, from 0 to
+140 GPa every 0.1 GPa. Each adiabat is a folder <code>&lt;composition&gt;/T&lt;temperature&gt;</code>, named for
+its temperature at zero pressure, holding <code>fort.56</code> (the physical properties) and <code>fort.66</code>
+(the phase proportions); <a href="run.html">Run</a> describes the columns and <a href="plotting.html">Plotting</a> draws
+them. These tables are preliminary and will be replaced by the first release.</p>
 <p>The first release, with parameter set 010123, is being computed with the current code. The
 tables are deposited on Zenodo, one record and DOI per release, and linked from this page as
 each is finished. The paper describing them is Lithgow-Bertelloni and Stixrude,
@@ -71,7 +79,7 @@ write to <a href="mailto:lstixrude@epss.ucla.edu">lstixrude@epss.ucla.edu</a> or
 the relations between them across a transition. The entropy method of Dannberg et al.
 (2022, <em>GJI</em>), implemented in ASPECT, uses pressure and entropy as the variables and carries
 the latent heat without an explicit term; the pressure-entropy tables are made for it.</p>
-    <div class="pager"><a href="compositions.html"><span class="lbl">Previous</span>Bulk composition</a><a class="nxt" href="figures.html"><span class="lbl">Next</span>Figures</a></div>
+    <div class="pager"><a href="parameter-sets.html"><span class="lbl">Previous</span>Parameter sets</a><a class="nxt" href="figures.html"><span class="lbl">Next</span>Figures</a></div>
   </main>
   <aside class="toc"><div class="t">On this page</div><a href="#what-the-tables-are" class="lvl2">What the tables are</a><a href="#mechanical-mixture-or-equilibrium-assemblage" class="lvl2">Mechanical mixture or equilibrium assemblage</a><a href="#format" class="lvl2">Format</a><a href="#where-they-are" class="lvl2">Where they are</a><a href="#using-them-in-a-convection-code" class="lvl2">Using them in a convection code</a></aside>
 </div>
