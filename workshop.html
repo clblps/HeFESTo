@@ -75,6 +75,15 @@ cd ~/HeFESTo/RUNS
 python3 ~/HeFESTo/PLOTTING/hefesto_plotting.py practical/baseline
 </code></pre></div></p>
 <p>On a Mac, type <code>~/plotenv/bin/python</code> in place of <code>python3</code>, as on the Plotting page.</p>
+<p>The two figures should look like this:</p>
+<figure class="frame">
+<p><img src="images/workshop/practical_baseline_phase_stack.png" alt="Phase proportions and S-wave velocity against depth for the baseline case" /></p>
+<figcaption>practical_baseline_phase_stack.png: phase proportions against depth for the baseline case, with V_S (black line, right-hand axis).</figcaption>
+</figure>
+<figure class="frame">
+<p><img src="images/workshop/practical_baseline_rho_Vs_Vp.png" alt="P-wave velocity, S-wave velocity and density against depth for the baseline case" /></p>
+<figcaption>practical_baseline_rho_Vs_Vp.png: V_P, V_S and density against depth for the baseline case.</figcaption>
+</figure>
 <ul>
 <li>Examine the profiles of the physical properties. Identify the depths at which they
   change rapidly (discontinuities). See if you can guess what causes some of these before
@@ -99,7 +108,17 @@ cd ~/HeFESTo/RUNS
 python3 ~/HeFESTo/PLOTTING/hefesto_plotting.py practical/baseline practical/hot
 </code></pre></div></p>
 <p>With two runs the script draws a third figure,
-<code>practical_baseline_vs_practical_hot_rho_Vs_Vp.png</code>, with both cases on the same axes.</p>
+<code>practical_baseline_vs_practical_hot_rho_Vs_Vp.png</code>, with both cases on the same axes.
+For a hot case at 1850 K it should look like this, followed by the phase proportions of
+the hot case:</p>
+<figure class="frame">
+<p><img src="images/workshop/practical_baseline_vs_practical_hot_rho_Vs_Vp.png" alt="P-wave velocity, S-wave velocity and density against depth for the baseline and hot cases" /></p>
+<figcaption>practical_baseline_vs_practical_hot_rho_Vs_Vp.png: V_P, V_S and density of the baseline case (1650 K, black) and the hot case (1850 K, red).</figcaption>
+</figure>
+<figure class="frame">
+<p><img src="images/workshop/practical_hot_phase_stack.png" alt="Phase proportions and S-wave velocity against depth for the hot case" /></p>
+<figcaption>practical_hot_phase_stack.png: phase proportions against depth for the hot case, 1850 K.</figcaption>
+</figure>
 <ul>
 <li>Compare the density profiles of the hot and baseline cases. Does the density change with
   temperature by approximately the same amount at all depths? Rationalize the results by
@@ -125,7 +144,17 @@ added, add 1 to O; for each Si, 2; for each Al or Cr, 1.5; for each Na, 0.5. To 
 from 0.28734 to 0.38734, raise O from 14.00450 to 14.10450. The amount of ferric iron then
 stays as it was. For a composition given in weight percent oxides, use
 <a href="compositions.html">Bulk composition</a> instead.</p>
-<p>Run as before, and plot <code>practical/baseline practical/composition</code>.</p>
+<p>Run as before, and plot <code>practical/baseline practical/composition</code>.
+With Ca raised to 0.38734 and O to 14.10450, as in the example above, the figures should
+look like this:</p>
+<figure class="frame">
+<p><img src="images/workshop/practical_baseline_vs_practical_composition_rho_Vs_Vp.png" alt="P-wave velocity, S-wave velocity and density against depth for the baseline and compositionally perturbed cases" /></p>
+<figcaption>practical_baseline_vs_practical_composition_rho_Vs_Vp.png: V_P, V_S and density of the baseline case (black) and the case with more calcium (red).</figcaption>
+</figure>
+<figure class="frame">
+<p><img src="images/workshop/practical_composition_phase_stack.png" alt="Phase proportions and S-wave velocity against depth for the compositionally perturbed case" /></p>
+<figcaption>practical_composition_phase_stack.png: phase proportions against depth for the case with more calcium.</figcaption>
+</figure>
 <ul>
 <li>Compare the velocity profiles of the compositionally perturbed and baseline cases. Does
   the velocity change in the same direction at all depths? Rationalize the results by
