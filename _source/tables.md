@@ -1,0 +1,70 @@
+---
+title: "Lookup tables"
+description: "HeFESTo's output on a fine grid, along the basalt-harzburgite join"
+---
+
+Planetary mantles are multi-mineralic and multi-lithological. The stable assemblage at each
+pressure and temperature sets the seismic signal and the dynamical state together, and it
+changes as a planet cools. No scaling from velocity to density, constant or depth-dependent,
+represents that, and neither do effective properties that smooth the transitions away. The
+tables are HeFESTo's output on a grid fine enough to keep them.
+
+## What the tables are
+
+Three compositions along the basalt-harzburgite join: basalt, depleted MORB mantle, and
+harzburgite; the mechanical mixture of basalt and harzburgite at basalt fraction
+*f* = 0.1804, which reproduces depleted MORB mantle; and the equilibrium assemblage of the
+same bulk composition. Mixtures for *f* from 0 to 1 in steps of 0.1 are the supplement.
+
+Each composition is tabulated as a function of pressure and temperature, and of pressure
+and entropy, every 0.01 GPa and 1 K over the mantle, and along adiabats from 1000 K to
+2000 K in steps of 50 K. The derivatives with respect to temperature of density and of the
+velocities are separated into the isomorphic part, the response of a fixed assemblage, and
+the metamorphic part, the response of the assemblage itself. A seismic wave sees only the
+first; a sinking slab sees both.
+
+All tables use parameter set 010123 (Stixrude and Lithgow-Bertelloni, 2024, *GJI*).
+
+## Mechanical mixture or equilibrium assemblage
+
+Chemical diffusion in the mantle is slow, so basalt stirred into harzburgite for billions
+of years keeps its own assemblage. The mechanical mixture is the right description for most
+of the mantle, and it is what most geodynamic models assume. Its properties are the
+Voigt-Reuss-Hill average of the two lithologies, as in Xu et al. (2008, *EPSL*). The
+equilibrium assemblage is the limit of complete re-equilibration, appropriate where
+temperature, fluids or melt make kinetics fast. The two differ where it matters most: free
+silica and the aluminous phases of basalt survive in the mixture and are consumed in the
+equilibrium assemblage, and the discontinuities of the mixture are sharper.
+
+The two are shown side by side on the [Figures](/figures) page.
+
+## Format
+
+Plain text with a header line naming the columns, in the order of `fort.56`, with the phase
+proportions in a companion file in the order of `fort.66`. Read them by column name, not by
+position.
+
+## Where they are
+
+Preliminary tables can be downloaded now:
+[HeFESTo-adiabats-preliminary.zip](https://github.com/clblps/HeFESTo/releases/download/preliminary-adiabats/HeFESTo-adiabats-preliminary.zip)
+(17 MB). They are adiabats for basalt, depleted MORB mantle and harzburgite from 1000 K to
+2000 K in steps of 50 K, computed in September 2025 with parameter set 010123, from 0 to
+140 GPa every 0.1 GPa. Each adiabat is a folder `<composition>/T<temperature>`, named for
+its temperature at zero pressure, holding `fort.56` (the physical properties) and `fort.66`
+(the phase proportions); [Run](/run) describes the columns and [Plotting](/plotting) draws
+them. These tables are preliminary and will be replaced by the first release.
+
+The first release, with parameter set 010123, is being computed with the current code. The
+tables are deposited on Zenodo, one record and DOI per release, and linked from this page as
+each is finished. The paper describing them is Lithgow-Bertelloni and Stixrude,
+*Thermodynamic Lookup Tables for Planetary Studies*, *GJI*, in preparation. Until then,
+write to [lstixrude@epss.ucla.edu](mailto:lstixrude@epss.ucla.edu) or
+[clb@epss.ucla.edu](mailto:clb@epss.ucla.edu).
+
+## Using them in a convection code
+
+Interpolating density, expansivity and heat capacity on a pressure-temperature grid breaks
+the relations between them across a transition. The entropy method of Dannberg et al.
+(2022, *GJI*), implemented in ASPECT, uses pressure and entropy as the variables and carries
+the latent heat without an explicit term; the pressure-entropy tables are made for it.
