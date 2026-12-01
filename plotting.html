@@ -39,7 +39,9 @@ python3 ~/HeFESTo/PLOTTING/hefesto_plotting.py dmm/T1600
 </code></pre></div></p>
 <p>reads <code>fort.56</code> and <code>fort.66</code> in the folder <code>dmm/T1600</code> and writes
 <code>dmm_T1600_phase_stack.png</code> and <code>dmm_T1600_rho_Vs_Vp.png</code> into <code>~/HeFESTo/RUNS</code>. Any folder
-that holds a run can be given, and several at once. The two figures open in windows; close
+that holds a run can be given, and several at once. With more than one run the script draws
+a third figure with the runs on the same axes, one colour per run, named for the runs it
+compares, as in <code>dmm_T1650_vs_bas_T1650_rho_Vs_Vp.png</code>. The figures open in windows; close
 them to finish. They are saved as well: to see the files, type <code>open .</code> on a Mac or
 <code>explorer.exe .</code> under Windows. Where no window can be opened, as in Ubuntu under
 Multipass, the figures are saved all the same.</p>
