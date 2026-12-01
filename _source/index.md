@@ -40,9 +40,10 @@ of coexisting phases) and the equilibrium physical properties of each phase and 
 assemblage, including but not limited to the density, heat capacity, enthalpy, thermal
 expansivity, bulk and shear moduli, and P- and S-wave velocities. The Voigt and Reuss
 bounds, and the Hill average of the moduli and velocities of the assemblage are computed.
-The theory upon which the code is based has been described and illustrated with
-applications in Stixrude and Lithgow-Bertelloni (2005a, 2005b, 2011, 2012, 2022, 2024) and
-Xu et al. (2008); see [Citation](/citation).
+The theory upon which the code is based is described in four papers: Stixrude and
+Lithgow-Bertelloni (2005, 2011, 2022, 2024); see [Citation](/citation). It has been
+illustrated with applications in further papers by us and our co-authors, listed under
+[Applications](/citation#applications).
 
 ### The free energy
 

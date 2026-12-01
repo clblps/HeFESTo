@@ -112,10 +112,10 @@ def href_to_file(h):
         return "#"
     if h.startswith(("http://", "https://", "#", "mailto:")):
         return h
-    h = h.lstrip("/")
+    h, _, anchor = h.lstrip("/").partition("#")     # /citation#applications -> citation.html#applications
     if not h:
         h = "index"
-    return h.replace("/", "-") + ".html"
+    return h.replace("/", "-") + ".html" + ("#" + anchor if anchor else "")
 
 
 def rewrite_md_links(text):
