@@ -34,7 +34,7 @@ brew install gcc nlopt
 
 ```
 cd ~
-git clone https://github.com/stixrude/HeFESToRepository.git HeFESTo
+git clone https://github.com/clblps/HeFESTo.git HeFESTo
 ```
 
 5. Compile.

@@ -28,7 +28,7 @@ Then, on any system:
 
 ```
 cd ~
-git clone https://github.com/stixrude/HeFESToRepository.git HeFESTo
+git clone https://github.com/clblps/HeFESTo.git HeFESTo
 cd HeFESTo/SRC
 make
 ```

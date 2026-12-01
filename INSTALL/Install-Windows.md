@@ -39,7 +39,7 @@ The first line switches downloads to https, which university networks are more l
 
 ```
 cd ~
-git clone https://github.com/stixrude/HeFESToRepository.git HeFESTo
+git clone https://github.com/clblps/HeFESTo.git HeFESTo
 ```
 
 6. Compile.

@@ -15,7 +15,7 @@ HeFESTo by L. Stixrude and C. Lithgow-Bertelloni, 2005-
 To get the code, the parameter sets and everything else in one folder named `HeFESTo`:
 
 ```
-git clone https://github.com/stixrude/HeFESToRepository.git HeFESTo
+git clone https://github.com/clblps/HeFESTo.git HeFESTo
 cd HeFESTo/SRC
 make
 ```
