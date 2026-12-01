@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """
-hefesto_plotting.py: plot one HeFESTo run.
+hefesto_plotting.py: plot HeFESTo runs.
 
-  python3 hefesto_plotting.py dmm 1600      the run in dmm/T1600, below the current folder
-  python3 hefesto_plotting.py some/folder   the run in any folder
+  python3 hefesto_plotting.py dmm/T1600              the run in the folder dmm/T1600
+  python3 hefesto_plotting.py dmm/T1600 bas/T1650    several runs, one after the other
 
-The folder must hold the HeFESTo output files fort.56 (physical properties) and fort.66
-(phase proportions). Two figures are saved in the current folder:
+Each folder must hold the HeFESTo output files fort.56 (physical properties) and fort.66
+(phase proportions). Two figures per run are saved in the folder you are in:
 
   <name>_phase_stack.png   phase proportions against depth, with the S-wave velocity
   <name>_rho_Vs_Vp.png     P-wave velocity, S-wave velocity and density against depth
 
-<name> is dmm_1600 in the first form and the last two folder names in the second.
+<name> is made of the last two folder names of the run: dmm_T1600 for dmm/T1600.
 Needs numpy and matplotlib.
 """
 import os
@@ -115,21 +115,18 @@ def plot_properties(prop, title, out):
 
 
 if __name__ == "__main__":
-    args = sys.argv[1:]
-    if len(args) == 2:                     # composition and temperature
-        folder = os.path.join(args[0], "T" + args[1])
-        name, title = f"{args[0]}_{args[1]}", f"{args[0]}, {args[1]} K"
-    elif len(args) == 1:                   # a folder
-        folder = args[0]
-        parts = os.path.abspath(folder).split(os.sep)[-2:]
-        name, title = "_".join(parts), "/".join(parts)
-    else:
+    folders = sys.argv[1:]
+    if not folders:
         print(__doc__)
         sys.exit(1)
-    for f in ("fort.56", "fort.66"):
-        if not os.path.exists(os.path.join(folder, f)):
-            sys.exit(f"{os.path.join(folder, f)} not found: run HeFESTo in that folder first")
-    prop = read_fort56(os.path.join(folder, "fort.56"))
-    depth, phases = read_fort66(os.path.join(folder, "fort.66"))
-    plot_phases(depth, phases, prop, title, name + "_phase_stack.png")
-    plot_properties(prop, title, name + "_rho_Vs_Vp.png")
+    for folder in folders:
+        for f in ("fort.56", "fort.66"):
+            if not os.path.exists(os.path.join(folder, f)):
+                sys.exit(f"{os.path.join(folder, f)} not found: run HeFESTo in that folder first")
+        parts = os.path.abspath(folder).split(os.sep)[-2:]
+        name, title = "_".join(parts), "/".join(parts)
+        prop = read_fort56(os.path.join(folder, "fort.56"))
+        depth, phases = read_fort66(os.path.join(folder, "fort.66"))
+        plot_phases(depth, phases, prop, title, name + "_phase_stack.png")
+        plot_properties(prop, title, name + "_rho_Vs_Vp.png")
+        plt.close("all")

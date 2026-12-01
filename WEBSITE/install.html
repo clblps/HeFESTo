@@ -23,7 +23,7 @@
   <a class="ghlink" href="https://github.com/stixrude/HeFESToRepository">GitHub &#8599;</a>
 </header>
 <div class="layout">
-  <nav class="side"><div class="grp">HeFESTo</div><a href="index.html">HeFESTo</a><a href="install.html" class="active">Install</a><a href="run.html">Run</a><a href="compositions.html">Your own compositions</a><a href="plotting.html">Plotting</a><a href="theory.html">Theory</a><div class="grp">Lookup tables</div><a href="tables.html">Lookup tables</a><a href="figures.html">Figures</a><div class="grp">Parameter sets</div><a href="parameter-sets.html">Parameter sets</a><div class="grp">About</div><a href="history.html">History</a><a href="citation.html">Citation and license</a></nav>
+  <nav class="side"><div class="grp">HeFESTo</div><a href="index.html">HeFESTo</a><a href="install.html" class="active">Install</a><a href="run.html">Run</a><a href="plotting.html">Plotting</a><a href="compositions.html">Bulk composition</a><div class="grp">Lookup tables</div><a href="tables.html">Lookup tables</a><a href="figures.html">Figures</a><div class="grp">Parameter sets</div><a href="parameter-sets.html">Parameter sets</a><div class="grp">About</div><a href="history.html">History</a><a href="citation.html">Citation and license</a></nav>
   <main>
     <p class="building">This website is being built. Please do not use it for the time being.</p>
     <h1>Install</h1>
@@ -90,12 +90,9 @@ Then, in Terminal, create and enter an Ubuntu machine:</p>
 <p><div class="codeblock"><pre><code class="language-bash">multipass launch --name hefesto
 multipass shell hefesto
 </code></pre></div></p>
-<p>The line now starts with <code>ubuntu@hefesto:~$</code>. Follow steps 4 to 8 of the
+<p>The line now starts with <code>ubuntu@hefesto:~$</code>. Follow steps 4 to 6 of the
 <a href="#windows">Windows</a> instructions. To leave Ubuntu, type <code>exit</code>; to return later, type
-<code>multipass shell hefesto</code>. To copy a figure to the Mac's Desktop, type this in Terminal,
-not in Ubuntu:</p>
-<p><div class="codeblock"><pre><code class="language-bash">multipass transfer hefesto:/home/ubuntu/HeFESTo/RUNS/dmm_1600_phase_stack.png ~/Desktop
-</code></pre></div></p>
+<code>multipass shell hefesto</code>.</p>
 <h3 id="if-something-goes-wrong-on-a-mac">If something goes wrong on a Mac</h3>
 <div class="accordions">
 <div class="accordion">
@@ -193,7 +190,15 @@ make
 <code>Error</code>. HeFESTo is then installed: go on to <a href="run.html">Run</a>.</p>
 </div>
 </div>
-<h3 id="on-a-university-managed-laptop">On a university-managed laptop</h3>
+<h3 id="if-something-goes-wrong-on-windows">If something goes wrong on Windows</h3>
+<div class="accordions">
+<div class="accordion">
+<div class="accordion-title">Step 1 fails</div>
+<p>Virtualization is switched off in the computer's BIOS settings (listed as Intel VT-x or
+AMD-V). Switch it on and repeat step 1, or on a managed laptop ask IT.</p>
+</div>
+<div class="accordion">
+<div class="accordion-title">Step 4 or 5 stops with connection timed out or Unable to fetch (common on a university-managed laptop)</div>
 <p>Managed laptops often block Ubuntu's internet access, so step 4 or 5 stops with
 <code>connection timed out</code> or <code>Unable to fetch</code>. The fix is to let Ubuntu share the Windows
 connection. Type the following in PowerShell, not in Ubuntu.</p>
@@ -211,12 +216,6 @@ wsl --shutdown
 <p>Open Ubuntu from the Start menu and repeat step 4. If it still fails, try the laptop on a
 phone hotspot. If that fails too, the laptop itself blocks WSL: ask IT to "allow network
 access for WSL (Windows Subsystem for Linux)", or install on a personal computer.</p>
-<h3 id="if-something-goes-wrong-on-windows">If something goes wrong on Windows</h3>
-<div class="accordions">
-<div class="accordion">
-<div class="accordion-title">Step 1 fails</div>
-<p>Virtualization is switched off in the computer's BIOS settings (listed as Intel VT-x or
-AMD-V). Switch it on and repeat step 1, or on a managed laptop ask IT.</p>
 </div>
 <div class="accordion">
 <div class="accordion-title">command not found after a wsl, $lines or Set-Content line</div>
@@ -224,7 +223,7 @@ AMD-V). Switch it on and repeat step 1, or on a managed laptop ask IT.</p>
 </div>
 <div class="accordion">
 <div class="accordion-title">Unknown key when Ubuntu opens</div>
-<p>WSL is too old for the setting. Update it as described above.</p>
+<p>WSL is too old for the setting. Update it as described in the entry above.</p>
 </div>
 <div class="accordion">
 <div class="accordion-title">Unable to locate package, or cannot find -lnlopt</div>
@@ -278,17 +277,10 @@ are not found, use your cluster's library instead, for example <code>-lopenblas<
 </code></pre></div></p>
 <p>The repository ships its own <code>nlopt.f</code> interface, so NLopt 2.8 and later, which no longer
 install one, are fine.</p>
-<h3 id="where-things-are">Where things are</h3>
-<p>Your home folder is <code>/Users/&lt;username&gt;</code> on a Mac, <code>/home/&lt;username&gt;</code> on Linux and WSL, and
-<code>/home/ubuntu</code> under Multipass; <code>~</code> and <code>$HOME</code> stand for it, and <code>whoami</code> prints
-<code>&lt;username&gt;</code>. Under WSL, <code>&lt;username&gt;</code> is the name you chose when Ubuntu first started, not
-your Windows name; <code>explorer.exe .</code> opens the current folder in Windows, and the Windows
-<code>C:</code> drive is <code>/mnt/c</code>. Keep HeFESTo work in the Ubuntu home folder rather than under
-<code>/mnt/c</code>, which is slow and makes paths long.</p>
 <div class="tab-end"></div>
     <div class="pager"><a href="index.html"><span class="lbl">Previous</span>HeFESTo</a><a class="nxt" href="run.html"><span class="lbl">Next</span>Run</a></div>
   </main>
-  <aside class="toc"><div class="t">On this page</div><a href="#mac-with-an-apple-chip" class="lvl2">Mac with an Apple chip</a><a href="#intel-macs" class="lvl3">Intel Macs</a><a href="#if-something-goes-wrong-on-a-mac" class="lvl3">If something goes wrong on a Mac</a><a href="#windows" class="lvl2">Windows</a><a href="#part-1-install-the-linux-subsystem-steps-1-to-3" class="lvl3">Part 1. Install the Linux subsystem (steps 1 to 3)</a><a href="#part-2-install-hefesto-steps-4-to-6" class="lvl3">Part 2. Install HeFESTo (steps 4 to 6)</a><a href="#on-a-university-managed-laptop" class="lvl3">On a university-managed laptop</a><a href="#if-something-goes-wrong-on-windows" class="lvl3">If something goes wrong on Windows</a><a href="#linux" class="lvl2">Linux</a><a href="#for-experienced-users" class="lvl2">For experienced users</a><a href="#install" class="lvl3">Install</a><a href="#on-a-cluster-without-administrator-rights" class="lvl3">On a cluster without administrator rights</a><a href="#where-things-are" class="lvl3">Where things are</a></aside>
+  <aside class="toc"><div class="t">On this page</div><a href="#mac-with-an-apple-chip" class="lvl2">Mac with an Apple chip</a><a href="#intel-macs" class="lvl3">Intel Macs</a><a href="#if-something-goes-wrong-on-a-mac" class="lvl3">If something goes wrong on a Mac</a><a href="#windows" class="lvl2">Windows</a><a href="#part-1-install-the-linux-subsystem-steps-1-to-3" class="lvl3">Part 1. Install the Linux subsystem (steps 1 to 3)</a><a href="#part-2-install-hefesto-steps-4-to-6" class="lvl3">Part 2. Install HeFESTo (steps 4 to 6)</a><a href="#if-something-goes-wrong-on-windows" class="lvl3">If something goes wrong on Windows</a><a href="#linux" class="lvl2">Linux</a><a href="#for-experienced-users" class="lvl2">For experienced users</a><a href="#install" class="lvl3">Install</a><a href="#on-a-cluster-without-administrator-rights" class="lvl3">On a cluster without administrator rights</a></aside>
 </div>
 <footer class="foot">
   <div class="cols">

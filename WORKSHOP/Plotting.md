@@ -19,7 +19,7 @@ python3 -m venv ~/plotenv
 ~/plotenv/bin/pip install numpy matplotlib
 ```
 
-2. Plot the test calculation (depleted mantle, 1600 K), giving the composition and the temperature.
+2. Plot the test calculation (depleted mantle, 1600 K), giving the folder of the run.
 
 ```
 cd ~/HeFESTo/RUNS
@@ -28,16 +28,16 @@ cd ~/HeFESTo/RUNS
 Windows and Linux:
 
 ```
-python3 hefesto_plotting.py dmm 1600
+python3 hefesto_plotting.py dmm/T1600
 ```
 
 Mac:
 
 ```
-~/plotenv/bin/python hefesto_plotting.py dmm 1600
+~/plotenv/bin/python hefesto_plotting.py dmm/T1600
 ```
 
-The figures are saved in the runs folder as `dmm_1600_phase_stack.png` and `dmm_1600_rho_Vs_Vp.png`. No plot window opens. To see them, type `explorer.exe .` (Windows) or `open .` (Mac).
+The figures are saved in the runs folder as `dmm_T1600_phase_stack.png` and `dmm_T1600_rho_Vs_Vp.png`. No plot window opens. To see them, type `explorer.exe .` (Windows) or `open .` (Mac).
 
 3. For a new calculation, copy a folder under a new name and change its input file, `control`, as Notes.md describes. For 1800 K:
 
@@ -60,17 +60,17 @@ cd ~/HeFESTo/RUNS
 Windows and Linux:
 
 ```
-python3 hefesto_plotting.py dmm 1800
+python3 hefesto_plotting.py dmm/T1800
 ```
 
 Mac:
 
 ```
-~/plotenv/bin/python hefesto_plotting.py dmm 1800
+~/plotenv/bin/python hefesto_plotting.py dmm/T1800
 ```
 
 Intel Macs (Ubuntu under Multipass). Follow the Windows and Linux lines inside Ubuntu. To copy a figure to the Mac's Desktop, type this in Terminal, not in Ubuntu:
 
 ```
-multipass transfer hefesto:/home/ubuntu/HeFESTo/RUNS/dmm_1600_phase_stack.png ~/Desktop
+multipass transfer hefesto:/home/ubuntu/HeFESTo/RUNS/dmm_T1600_phase_stack.png ~/Desktop
 ```

@@ -59,7 +59,7 @@ Only three things are fixed. Everything else can go wherever suits you.
 
 - Line 13 of `control` (in general line 4+c+1, with c the number of components on line 2) gives the parameter folder as a full path, such as `/Users/<username>/HeFESTo/PAR/inv010123` or `/home/<username>/HeFESTo/PAR/inv010123`. HeFESTo does not expand `~` or `$HOME`, and it adds `/PHASE/` and a file name to the path inside an 80-character field, so keep the path short. A path that is too long ends in `Fortran runtime error: End of file`.
 
-- `hefesto_plotting.py` is run from the folder that holds `<composition>/T<temperature>`. Given `dmm 1650`, it reads `dmm/T1650/fort.66` and `fort.56` below the current folder, and writes its two PNG files into the current folder.
+- `hefesto_plotting.py` takes the folder of a run, such as `dmm/T1650`, reads `fort.66` and `fort.56` there, and writes its two PNG files into the folder you are in.
 
 Your home folder is `/Users/<username>` on a Mac, `/home/<username>` on Linux and WSL, and `/home/ubuntu` under Multipass; `~` and `$HOME` stand for it, and `whoami` prints `<username>`. Under WSL, `<username>` is the name you chose when Ubuntu first started, not your Windows name; `explorer.exe .` opens the current folder in Windows, and the Windows C: drive is `/mnt/c`. Keep HeFESTo work in the Ubuntu home folder rather than under `/mnt/c`, which is slow and makes paths long.
 
@@ -104,10 +104,10 @@ For a new calculation, copy a folder under a new name and edit its `control`: `c
 
 ```
 cd ~/HeFESTo/RUNS
-python3 hefesto_plotting.py dmm 1650
+python3 hefesto_plotting.py dmm/T1650
 ```
 
-This writes `dmm_1650_phase_stack.png` and `dmm_1650_rho_Vs_Vp.png` in `~/HeFESTo/RUNS`. Folder names must match what you type, capitals included: Linux treats `dmm` and `DMM` as different folders. The composition also sets the stacking order of the phases: `bas` gives the basalt order, anything else the pyrolite order.
+This writes `dmm_T1650_phase_stack.png` and `dmm_T1650_rho_Vs_Vp.png` in `~/HeFESTo/RUNS`. Any folder that holds a run can be given, and several at once.
 
 The script needs numpy and matplotlib.
 
