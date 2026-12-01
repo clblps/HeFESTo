@@ -23,7 +23,7 @@
   <a class="ghlink" href="https://github.com/stixrude/HeFESToRepository">GitHub &#8599;</a>
 </header>
 <div class="layout">
-  <nav class="side"><div class="grp">HeFESTo</div><a href="index.html">HeFESTo</a><a href="install.html">Install</a><a href="run.html" class="active">Run</a><a href="plotting.html">Plotting</a><a href="compositions.html">Bulk composition</a><div class="grp">Parameter sets</div><a href="parameter-sets.html">Parameter sets</a><div class="grp">Lookup tables</div><a href="tables.html">Lookup tables</a><a href="figures.html">Figures</a><div class="grp">About</div><a href="history.html">History</a><a href="citation.html">Citation and license</a></nav>
+  <nav class="side"><div class="grp">HeFESTo</div><a href="index.html">HeFESTo</a><a href="install.html">Install</a><a href="run.html" class="active">Run</a><a href="plotting.html">Plotting</a><a href="compositions.html">Bulk composition</a><a href="workshop.html">Workshop</a><div class="grp">Parameter sets</div><a href="parameter-sets.html">Parameter sets</a><div class="grp">Lookup tables</div><a href="tables.html">Lookup tables</a><a href="figures.html">Figures</a><div class="grp">About</div><a href="history.html">History</a><a href="citation.html">Citation and license</a></nav>
   <main>
     <p class="building">This website is being built. Please do not use it for the time being.</p>
     <h1>Run</h1>
@@ -31,11 +31,16 @@
     <p>HeFESTo reads one file, <code>control</code>, from the folder it is started from, and writes its
 output there as <code>fort.*</code> files, overwriting those of the previous run. One folder per
 calculation.</p>
+<p>The executable <code>main</code> stays in <code>HeFESTo/SRC</code>; it is not copied. Each calculation has its own
+folder holding a file named <code>control</code>, and HeFESTo is started there by typing
+<code>~/HeFESTo/SRC/main</code>. The setup below makes these folders and puts a <code>control</code> file in
+each.</p>
 <h2 id="set-up-the-runs-folder">Set up the runs folder</h2>
-<p><div class="codeblock"><pre><code class="language-bash">bash ~/HeFESTo/WORKSHOP/setup_runs.sh
+<p><div class="codeblock"><pre><code class="language-bash">bash ~/HeFESTo/CONTROLS/setup_runs.sh
 sed -i.bak "13s|.*|$HOME/HeFESTo/PAR/inv010123|" ~/HeFESTo/RUNS/*/T*/control
 </code></pre></div></p>
-<p>The first line makes a folder called <code>RUNS</code> inside <code>HeFESTo</code>. It holds one folder for each calculation, named for its composition and temperature
+<p>The first line makes a folder called <code>RUNS</code> inside <code>HeFESTo</code>, from the ready-made input
+files in <code>HeFESTo/CONTROLS</code>. It holds one folder for each calculation, named for its composition and temperature
 (<code>dmm/T1600</code> is depleted mantle at 1600 K), with an input file called <code>control</code> in each.
 The <code>sed</code> line writes the location of the parameter files into every input file.</p>
 <p>Line 13 of <code>control</code> (in general line 4 + c + 1, with c the number of components on
@@ -103,7 +108,8 @@ intervals at 1650 K. Lines 4 to 11 hold the composition. Input files for deplete
 mantle (<code>dmm</code>), basalt (<code>bas</code>) and harzburgite (<code>htz</code>) are set up for you; for another
 composition see <a href="compositions.html">Bulk composition</a>.</p>
 <p>For a new calculation, copy a folder under a new name and edit its <code>control</code>:
-<code>cp -r dmm/T1650 dmm/T1800</code>, then change 1650 on line 1. The copy keeps the correct
+<code>cp -r dmm/T1650 dmm/T1800</code>, then change 1650 on line 1. To edit, type <code>nano control</code>:
+the file shows in the window; Ctrl+O and Enter save it, Ctrl+X closes it. The copy keeps the correct
 line 13. Record, with every result, the parameter set and the code version that
 <code>git -C ~/HeFESTo log -1 --format=%h</code> prints.</p>
 <h2 id="the-control-file">The control file</h2>
@@ -155,9 +161,84 @@ file <code>ad.in</code> (columns pressure, unused, temperature); <code>-2</code>
 <code>T1</code> and <code>T2</code> in J g⁻¹ K⁻¹ and <code>superad</code> an initial guess of the temperature at <code>P1</code>;
 <code>-3</code> Hugoniot; <code>-4</code> volume and temperature; <code>-5</code> volume and entropy; <code>-6</code> freezes the
 assemblage computed at <code>P1</code>, <code>T1</code>. The last five are unpublished capabilities.</p>
-<p>Older names are kept in the control file and the parameter files: <code>pv</code> is bridgmanite,
-<code>mw</code> ferropericlase, <code>il</code> akimotoite, <code>c2c</code> the high-pressure clinopyroxene. The phases
-flagged <code>1</code> must together span the bulk composition; every other phase is free to appear.
+<p>The level of theory on line 4+c is four numbers, <code>ityp, ivtyp, ittyp, iltyp</code>, normally
+changed only for testing:</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ityp</code></td>
+<td>Volume dependence of the vibrational density of states: <code>1</code> full theory, quadratic in θ; <code>2</code> full theory, linear in θ; <code>3</code> constant <em>q</em></td>
+</tr>
+<tr>
+<td><code>ivtyp</code></td>
+<td>Volume dependence of the shear modulus: <code>1</code> full expansion; <code>2</code> truncated expansion</td>
+</tr>
+<tr>
+<td><code>ittyp</code></td>
+<td>Temperature dependence of the shear modulus: <code>1</code> full theory; <code>2</code> η proportional to <em>V</em>; <code>3</code> η constant; <code>4</code> η proportional to <em>Gq</em></td>
+</tr>
+<tr>
+<td><code>iltyp</code></td>
+<td>Landau theory: <code>1</code> the new form, after Stixrude and Lithgow-Bertelloni (2011); <code>2</code> as in Stixrude and Lithgow-Bertelloni (2011)</td>
+</tr>
+</tbody>
+</table>
+<p>The names of phases and species in the control file must match the names of the parameter
+files, and some are older than the names used in Stixrude and Lithgow-Bertelloni (2024):</p>
+<table>
+<thead>
+<tr>
+<th>In the control file</th>
+<th>In the 2024 paper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>c2c</code></td>
+<td>hpcpx</td>
+</tr>
+<tr>
+<td><code>mgc2</code></td>
+<td>hpcen</td>
+</tr>
+<tr>
+<td><code>fec2</code></td>
+<td>hpcfs</td>
+</tr>
+<tr>
+<td><code>pv</code></td>
+<td>bg (bridgmanite)</td>
+</tr>
+<tr>
+<td><code>mgpv</code>, <code>fepv</code>, <code>alpv</code>, <code>hlpv</code>, <code>fapv</code>, <code>crpv</code></td>
+<td>the same with <code>bg</code> in place of <code>pv</code></td>
+</tr>
+<tr>
+<td><code>mw</code></td>
+<td>fp (ferropericlase)</td>
+</tr>
+<tr>
+<td><code>il</code></td>
+<td>ak (akimotoite)</td>
+</tr>
+<tr>
+<td><code>mgil</code></td>
+<td>mgak</td>
+</tr>
+<tr>
+<td><code>feil</code></td>
+<td>feak</td>
+</tr>
+</tbody>
+</table>
+<p>The phases flagged <code>1</code> must together span the bulk composition; every other phase is free
+to appear.
 Change values, not line counts: a line added or removed above the phase list shifts
 everything below it.</p>
 <p>The depleted MORB mantle file distributed with the code (Workman and Hart, 2005, <em>EPSL</em>),
@@ -409,8 +490,7 @@ uncorrected columns are smooth through both.</p>
       <h4>Code and data</h4>
       <ul>
         <li><a href="https://github.com/stixrude/HeFESToRepository">Source repository</a></li>
-        <li><a href="https://github.com/stixrude/HeFESTo_Parameters_010123">Parameter set 010123</a></li>
-        <li><a href="https://github.com/stixrude">All parameter sets</a></li>
+        <li><a href="parameter-sets.html">Parameter sets</a></li>
         <li><a href="tables.html">Lookup tables</a></li>
       </ul>
     </div>

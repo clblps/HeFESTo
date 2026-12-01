@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workshop &middot; HeFESTo</title>
+<meta name="description" content="The order of the pages for a HeFESTo workshop">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="logo/hefestologo-digital.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" onclick="document.querySelector('nav.side').classList.toggle('open')">&#9776;</button>
+  <a class="brand" href="index.html"><img src="logo/hefestologo-digital.png" alt=""><b>HeFESTo</b><span>documentation</span></a>
+  <div class="spacer"></div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search&nbsp;&nbsp;/" autocomplete="off"
+      aria-label="Search documentation" aria-expanded="false" aria-controls="results">
+    <div id="results" role="listbox" aria-label="Search results"></div>
+  </div>
+  <a class="ghlink" href="tables.html">Lookup tables</a>
+  <a class="ghlink" href="https://github.com/stixrude/HeFESToRepository">GitHub &#8599;</a>
+</header>
+<div class="layout">
+  <nav class="side"><div class="grp">HeFESTo</div><a href="index.html">HeFESTo</a><a href="install.html">Install</a><a href="run.html">Run</a><a href="plotting.html">Plotting</a><a href="compositions.html">Bulk composition</a><a href="workshop.html" class="active">Workshop</a><div class="grp">Parameter sets</div><a href="parameter-sets.html">Parameter sets</a><div class="grp">Lookup tables</div><a href="tables.html">Lookup tables</a><a href="figures.html">Figures</a><div class="grp">About</div><a href="history.html">History</a><a href="citation.html">Citation and license</a></nav>
+  <main>
+    <p class="building">This website is being built. Please do not use it for the time being.</p>
+    <h1>Workshop</h1>
+    <p class="lede">The order of the pages for a HeFESTo workshop</p>
+    <p>For a workshop, follow these pages in order. Everything is typed in a terminal; nothing is
+downloaded in a web browser.</p>
+<ol>
+<li><a href="install.html">Install</a>. One command downloads everything into a folder named <code>HeFESTo</code> in
+   your home folder: the code, the parameter sets, the benchmark, ready-made input files,
+   the plotting script and the tool for bulk compositions. Follow the page for your
+   computer from its first step: the compiler has to be installed before the code can be
+   built.</li>
+<li><a href="run.html">Run</a>. Set up the folder of runs, run the test calculation, then a calculation of
+   your own. The page also says what every line of the input file <code>control</code> means and what
+   the output files contain.</li>
+<li><a href="plotting.html">Plotting</a>. Draw the phase proportions and the physical properties of a run.</li>
+<li><a href="compositions.html">Bulk composition</a>. Make the input for a composition of your own from
+   weight percent oxides.</li>
+</ol>
+    <div class="pager"><a href="compositions.html"><span class="lbl">Previous</span>Bulk composition</a><a class="nxt" href="parameter-sets.html"><span class="lbl">Next</span>Parameter sets</a></div>
+  </main>
+  <aside class="toc"><div class="t">On this page</div></aside>
+</div>
+<footer class="foot">
+  <div class="cols">
+    <div>
+      <h4>Code and data</h4>
+      <ul>
+        <li><a href="https://github.com/stixrude/HeFESToRepository">Source repository</a></li>
+        <li><a href="parameter-sets.html">Parameter sets</a></li>
+        <li><a href="tables.html">Lookup tables</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Authors</h4>
+      <ul>
+        <li><a href="https://sites.epss.ucla.edu/stixrude/">Stixrude Group, UCLA</a></li>
+        <li><a href="https://sites.epss.ucla.edu/lithgow-bertelloni/">Lithgow-Bertelloni Group, UCLA</a></li>
+        <li><a href="https://epss.ucla.edu/">EPSS, UCLA</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="run.html">Run</a></li>
+        <li><a href="citation.html">Citation and license</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:lstixrude@epss.ucla.edu">lstixrude@epss.ucla.edu</a></li>
+        <li><a href="mailto:clb@epss.ucla.edu">clb@epss.ucla.edu</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="credit">
+    <strong>HeFESTo</strong> &mdash; Helmholtz Free Energy Self-consistent Thermodynamics.
+    Developed by Lars Stixrude and Carolina Lithgow-Bertelloni (2005&ndash;), Department of
+    Earth, Planetary and Space Sciences, University of California, Los Angeles.<br>
+    Please cite Stixrude &amp; Lithgow-Bertelloni 2005, 2011, 2022 and 2024, plus the paper
+    specifying the parameter set used. See <a href="citation.html">Citation and license</a>.
+  </div>
+</footer>
+<script src="search-index.js"></script>
+<script src="search.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[
+    {left:'$$',right:'$$',display:true},
+    {left:'$',right:'$',display:false}],throwOnError:false})"></script>
+</body>
+</html>
