@@ -3,14 +3,9 @@ title: "HeFESTo"
 description: "Helmholtz Free Energy Self-consistent Thermodynamics"
 ---
 
-<div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-end">
 <Frame caption="Credit: Anna Matilde Lithgow-Bertelloni">
-  <img src="/logo/hefestologo.png" alt="Hephaestus forging the mantle, the original drawing" width="330" />
+  <img src="/logo/hefestologo-digital.png" alt="Hephaestus forging the mantle" width="330" />
 </Frame>
-<Frame>
-  <img src="/logo/hefestologo-digital.png" alt="Hephaestus forging the mantle, the digital version" width="330" />
-</Frame>
-</div>
 
 **He**lmholtz **F**ree **E**nergy **S**elf-consistent **T**hermodynamics.
 
