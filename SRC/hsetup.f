@@ -1,17 +1,26 @@
 	subroutine hsetup
 
 	include 'hydrogen.inc'
+	logical there,htable
         logical spikepr,spikeur,spikesr,spikept,spikeut,spikest
         double precision fmin,Fhtemp(nt,np)
         double precision, parameter :: ten = 10.0d0, spike = 2.d0
-	character*80 head,fname
+	character*26 head,fname
         integer i,j,ilo,jlo,iup,jup,ii,jj,m
+	common/htab/htable
 c	fname = 'TABLE_H_Trho_v1_smooth'
 c	fname = 'TABLE_H_Trho_v1_lps'
 	fname = 'TABLE_H_Trho_v1'
 	write(31,*) 'Hydrogen table ',fname
 
+	inquire(file=fname,exist=there)
+	htable=there
+	if (.not. there) then
+	 write (31,*) 'WARNING: ',fname,'not found: H2 is not a valid species'
+	return
+	end if
 	open(1,file=fname,status='old')
+
 c        hmass = 1.00794d0               ! atomic basis
        hmass = 2.01588d0               ! molecular (H2) basis
 

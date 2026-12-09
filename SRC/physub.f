@@ -397,8 +397,8 @@ c	   write(31,*) iiron,Giron(iiron),Gironmin,Gwu
 	   Gironmin = min(Gironmin,Giron(iiron))
 223	  continue
           if (iprint .eq. 1) then
-c               write(89,'(a4,f7.2,f9.2,12f14.4)') sname(ispec),Pi,Ti,Htot/1000.,ent,Cap
-c    ;     ,Gtot/1000.,vol,smixi,sconf,Cv,thet
+c                write(89,'(a4,f7.2,f9.2,12f14.4)') sname(ispec),Pi,Ti,Htot/1000.,ent,Cap
+c     ;     ,Gtot/1000.,vol,smixi,sconf,Cv,thet
 c                write(89,'(i3,a4,f7.2,f8.2,12f11.4)') ispec,sname(ispec),Pi,Ti,Gtot/1000.-Pi*vol,ent,Cap
 c     ;     ,Gtot/1000.,vol,smixi,sconf,Cv,thet
 c          write(89,'(i4,f7.2,f8.2,22f11.4)') ispec,Pi,Ti,Etot/1000.,ent,Cap
@@ -652,7 +652,7 @@ c     &   Vph*vpred,enthagg/wmagg/1000.,entagg/wmagg,1.e5*alptot,cptot,btot,qs,q
 c        write(56,'(17f25.16,2x,a5)') Pi,depth(Pi),Ti,rho,Vbh,Vsh,Vph,Vsh*vsred,
 c     &   Vph*vpred,enthagg/wmagg/1000.,entagg/wmagg,1.e5*alptot,cptot,btot,qs,qp,rhoo,phname(iimax)
         write(56,'(17f25.16,2x,a5)') Pi,depth(Pi),Ti,rho,Vbh,Vsh,Vph,Vsh*vsred,
-     &   Vph*vpred,enthagg/wmagg/1000.,entagg/wmagg,1.e5*alptot,cptot,bstot,btot,qp,rhoo,phname(iimax)
+     &   Vph*vpred,enthagg/wmagg/1000.,entagg/wmagg,1.e5*alptot,cptot,bstot,qs,qp,rhoo,phname(iimax)
 c       write(59,500) Pi,depth(Pi),Ti,vol,baggh,btaggh,1.e5*alpagg,cpagg,
 c     &   gruagg,n(1),hsolph/1000.
 c        write(59,500) Pi,depth(Pi),Ti,vol/81.8,baggh,btaggr,1.e5*alpagg,Cv/(fn*Rgas),cpagg*wmagg,

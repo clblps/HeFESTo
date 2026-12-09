@@ -15,7 +15,7 @@
 	external pressureh
 	double precision, parameter :: tol=1.e-15
 	ncall = ncall + 1
-	volumeh =  0.0d0
+	volumeh = 0.0d0
 
 	logTi = log10(Ti)
 C Set bounds on the volume

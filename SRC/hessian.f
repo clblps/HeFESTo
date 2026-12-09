@@ -45,7 +45,7 @@ C  Calculate ispec portion of hessian
          do 3 ic=1,nco
           nikp(ic) = 0.0
           do 4 jsp=1,nspec
-           if (f(iph,jsp) .eq. 0.) go to 4
+	   if (f(iph,jsp) .eq. 0.) go to 4
            nkp = nkp + f(iph,jsp)*r(ic,jsp,kst)*ncp(jsp)
 c	   if (jsp   .ge. iophase(iph) .and. jsp   .le. iophase(iph)+mophase(iph)-1 .and.
 c     &         ispec .ge. iophase(iph) .and. ispec .le. iophase(iph)+mophase(iph)-1 .and. jsp .ne. ispec) go to 4

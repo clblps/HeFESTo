@@ -2,6 +2,7 @@
 	include 'P1'
 	include 'hydrogen.inc'
 	logical isochor
+	logical htable
 	integer, save :: ncall
 	double precision logTi,logRi,Ri,Vi
 	double precision Fi,Pispline
@@ -12,6 +13,11 @@
 	data ncall/0/
         common /state/ apar(nspecp,nparp),Ti,Pi
         common /chor/ jspec,isochor
+	common /htab/htable
+	if (.not. htable) then
+	 write(31,*) 'Hydrogen species in this run, but the required hydrogen table was not found'
+	 stop 'Hydrogen species in this run, but the required hydrogen table was not found'
+	end if
 	ncall = ncall + 1
 
 	logTi = log10(Ti)

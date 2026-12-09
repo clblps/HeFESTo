@@ -129,8 +129,8 @@ c        if (nT .eq. -3 .and. nP .ge. 0) then
 22      continue
 
         call dossetup
-C  Comment out hsetup for github
-c	call hsetup
+C  hsetup skips the hydrogen table if it is not in the run folder
+	call hsetup
         call nform(nnew,n,n1,q2,nspec,nnull)
 
 	zero = 0.

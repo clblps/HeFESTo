@@ -33,7 +33,7 @@ c
 c   10 eps = d1mach(4)
    10 eps = 1.e-12
       tol1 = eps+1.0d0
-      zeroint = 0.0d0
+	zeroint = 0.0d0
 c
       a=ax
       b=bx

@@ -40,8 +40,8 @@ C  Calculate Contribution to Chemical Potential of Species ispec
          do 3 ic=1,nco
           nikp(ic) = 0.0
           do 4 jsp=1,nspec
-c          if (absents(jsp)) go to 4
            if (f(iph,jsp) .eq. 0.) go to 4
+c          if (absents(jsp)) go to 4
            nkp = nkp + f(iph,jsp)*r(ic,jsp,kst)*ncp(jsp)
 C  --> Comment out the following two lines to eliminate the entropy of mixing
 c	   if (jsp   .ge. iophase(iph) .and. jsp   .le. iophase(iph)+mophase(iph)-1 .and.
