@@ -468,7 +468,7 @@ SHELL = """<!doctype html>
     <div id="results" role="listbox" aria-label="Search results"></div>
   </div>
   <a class="ghlink" href="tables.html">Lookup tables</a>
-  <a class="ghlink" href="https://github.com/stixrude/HeFESToRepository">GitHub &#8599;</a>
+  <a class="ghlink" href="https://github.com/stixrude/HeFESTo">GitHub &#8599;</a>
 </header>
 <div class="layout">
   <nav class="side">{nav}</nav>
@@ -486,7 +486,7 @@ SHELL = """<!doctype html>
     <div>
       <h4>Code and data</h4>
       <ul>
-        <li><a href="https://github.com/stixrude/HeFESToRepository">Source repository</a></li>
+        <li><a href="https://github.com/stixrude/HeFESTo">Source repository</a></li>
         <li><a href="parameter-sets.html">Parameter sets</a></li>
         <li><a href="tables.html">Lookup tables</a></li>
       </ul>

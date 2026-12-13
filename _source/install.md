@@ -61,7 +61,7 @@ paste each box exactly as shown, pressing Enter after each line.
 
     ```bash
     cd ~
-    git clone https://github.com/clblps/HeFESTo.git HeFESTo
+    git clone https://github.com/stixrude/HeFESTo.git HeFESTo
     ```
   </Step>
   <Step title="Compile">
@@ -186,7 +186,7 @@ it.
 
     ```bash
     cd ~
-    git clone https://github.com/clblps/HeFESTo.git HeFESTo
+    git clone https://github.com/stixrude/HeFESTo.git HeFESTo
     ```
   </Step>
   <Step title="Compile">
@@ -285,7 +285,7 @@ Then, on any system:
 
 ```bash
 cd ~
-git clone https://github.com/clblps/HeFESTo.git HeFESTo
+git clone https://github.com/stixrude/HeFESTo.git HeFESTo
 cd HeFESTo/SRC
 make
 ```

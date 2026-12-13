@@ -100,8 +100,8 @@ Connolly independently reproduced our published phase diagram of a lherzolitic c
 ## Get it
 
 <CardGroup cols={2}>
-  <Card title="Code and parameter sets" icon="github" href="https://github.com/stixrude/HeFESToRepository">
-    One repository, `stixrude/HeFESToRepository`: the code, the parameter sets, the
+  <Card title="Code and parameter sets" icon="github" href="https://github.com/stixrude/HeFESTo">
+    One repository, `stixrude/HeFESTo`: the code, the parameter sets, the
     benchmark, ready-made input files, the plotting script and the bulk-composition tool.
     [Install](/install) and [Run](/run).
   </Card>
