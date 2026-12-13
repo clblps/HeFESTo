@@ -312,6 +312,17 @@ are not found, use your cluster's library instead, for example `-lopenblas`.
 make LIBS="-L$HOME/local/lib -Wl,-rpath,$HOME/local/lib -lnlopt -llapack -lblas -lm"
 ```
 
+To make the choice permanent, edit the makefile instead: in `SRC/makefile`, replace the line
+`LIBS    = -lnlopt -llapack -lblas -lm` in the Linux part with the libraries of your cluster.
+Nothing else in the makefile needs to change.
+
+With Intel MKL in place of LAPACK and BLAS, the libraries are these, with the folder of your
+own NLopt in place of `$HOME/local/lib`. These are the libraries a user linked on Stampede3 (TACC):
+
+```bash
+make LIBS="-L$HOME/local/lib -Wl,-rpath,$HOME/local/lib -lnlopt -L$MKLROOT/lib/intel64 -Wl,--no-as-needed -lmkl_gf_lp64 -lmkl_sequential -lmkl_core -lpthread -lm -ldl"
+```
+
 The repository ships its own `nlopt.f` interface, so NLopt 2.8 and later, which no longer
 install one, are fine.
 </Tab>

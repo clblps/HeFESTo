@@ -281,6 +281,13 @@ make install
 are not found, use your cluster's library instead, for example <code>-lopenblas</code>.</p>
 <p><div class="codeblock"><pre><code class="language-bash">make LIBS="-L$HOME/local/lib -Wl,-rpath,$HOME/local/lib -lnlopt -llapack -lblas -lm"
 </code></pre></div></p>
+<p>To make the choice permanent, edit the makefile instead: in <code>SRC/makefile</code>, replace the line
+<code>LIBS    = -lnlopt -llapack -lblas -lm</code> in the Linux part with the libraries of your cluster.
+Nothing else in the makefile needs to change.</p>
+<p>With Intel MKL in place of LAPACK and BLAS, the libraries are these, with the folder of your
+own NLopt in place of <code>$HOME/local/lib</code>. These are the libraries a user linked on Stampede3 (TACC):</p>
+<p><div class="codeblock"><pre><code class="language-bash">make LIBS="-L$HOME/local/lib -Wl,-rpath,$HOME/local/lib -lnlopt -L$MKLROOT/lib/intel64 -Wl,--no-as-needed -lmkl_gf_lp64 -lmkl_sequential -lmkl_core -lpthread -lm -ldl"
+</code></pre></div></p>
 <p>The repository ships its own <code>nlopt.f</code> interface, so NLopt 2.8 and later, which no longer
 install one, are fine.</p>
 <div class="tab-end"></div>
