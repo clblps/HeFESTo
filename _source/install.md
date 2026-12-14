@@ -316,11 +316,25 @@ To make the choice permanent, edit the makefile instead: in `SRC/makefile`, repl
 `LIBS    = -lnlopt -llapack -lblas -lm` in the Linux part with the libraries of your cluster.
 Nothing else in the makefile needs to change.
 
-With Intel MKL in place of LAPACK and BLAS, the libraries are these, with the folder of your
-own NLopt in place of `$HOME/local/lib`. These are the libraries a user linked on Stampede3 (TACC):
+**Example: Stampede3 (TACC), with Intel MKL in place of LAPACK and BLAS.** The makefile is not
+changed; the libraries are given on the `make` line, in `SRC`. Set `NLOPT_DIR` to the folder
+where your NLopt is installed. Thanks to Haoyuan Li ([hylli@ucdavis.edu](mailto:hylli@ucdavis.edu))
+for this example.
 
 ```bash
-make LIBS="-L$HOME/local/lib -Wl,-rpath,$HOME/local/lib -lnlopt -L$MKLROOT/lib/intel64 -Wl,--no-as-needed -lmkl_gf_lp64 -lmkl_sequential -lmkl_core -lpthread -lm -ldl"
+module load gcc/16.1.0
+module load mkl/26.0
+
+export NLOPT_DIR=/path/to/your/nlopt
+
+make LIBS="-L${NLOPT_DIR}/lib64 \
+-Wl,-rpath,${NLOPT_DIR}/lib64 \
+-lnlopt \
+-L${TACC_MKL_LIB} \
+-Wl,-rpath,${TACC_MKL_LIB} \
+-Wl,--no-as-needed \
+-lmkl_gf_lp64 -lmkl_sequential -lmkl_core \
+-lpthread -lm -ldl"
 ```
 
 The repository ships its own `nlopt.f` interface, so NLopt 2.8 and later, which no longer
